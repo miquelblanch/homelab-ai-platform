@@ -73,8 +73,8 @@ TEXT = {
         "antes": "{n} antes que",
         "despues": "{n} después que",
         "igual": "igual que",
-        "pronto_v": "A partir del {fecha}",
-        "pronto_sub": "Con {dias} días de datos ({horas} h) la proyección no es fiable; se calcula con {min} semanas como mínimo.",
+        "pronto_v": "Aún no hay datos suficientes",
+        "pronto_sub": "Estimación disponible a partir del {fecha} · hay {dias} días de datos ({horas} h) y hacen falta {min} semanas.",
         "sin_horas": "Sin horas registradas todavía.",
         "semanas": ("semana", "semanas"),
         "dias": ("día", "días"),
@@ -98,8 +98,8 @@ TEXT = {
         "antes": "{n} earlier than",
         "despues": "{n} later than",
         "igual": "same as",
-        "pronto_v": "From {fecha}",
-        "pronto_sub": "With {dias} days of data ({horas} h) a projection is not reliable; it needs at least {min} weeks.",
+        "pronto_v": "Not enough data yet",
+        "pronto_sub": "Estimate available from {fecha} · {dias} days of data so far ({horas} h); it needs {min} weeks.",
         "sin_horas": "No hours logged yet.",
         "semanas": ("week", "weeks"),
         "dias": ("day", "days"),
@@ -233,8 +233,8 @@ def render_ritmo(data: dict, lang: str) -> str:
         fin_estado, fin_v, fin_sub = "wait", "—", t["sin_horas"]
     else:
         fin_estado = "wait"
-        fin_v = t["pronto_v"].format(fecha=_fecha(r["desde"]))
-        fin_sub = t["pronto_sub"].format(dias=r["dias_datos"], horas=f"{r['horas']:g}", min=MIN_SEMANAS)
+        fin_v = t["pronto_v"]
+        fin_sub = t["pronto_sub"].format(fecha=_fecha(r["desde"]), dias=r["dias_datos"], horas=f"{r['horas']:g}", min=MIN_SEMANAS)
     return (
         '<div class="pg-kpis">'
         f'<div class="pg-kpi pg-kpi--{estado}"><span class="pg-kpi-k">{e(t["plan_k"])}</span>'
