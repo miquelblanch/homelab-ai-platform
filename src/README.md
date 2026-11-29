@@ -1,6 +1,6 @@
 # Código operativo
 
-Una copia saneada del código que se comenta en [Fiabilidad](../docs/case-studies/reliability.md). Es el real, no una demo — los mismos módulos que corren cada cinco minutos en el host — con las rutas absolutas sustituidas por variables de entorno y valores por defecto que resuelven dentro de este repositorio.
+Una copia saneada del código que se comenta en [Fiabilidad](../docs/case-studies/reliability.md). No es una demo: es el código operativo tal como estaba en la foto de finales de julio de 2026, aunque los módulos del host han divergido desde entonces. Las rutas absolutas están sustituidas por variables de entorno, con valores por defecto que resuelven dentro de este repositorio.
 
 **Solo biblioteca estándar.** Sin dependencias, sin virtualenv. Esto corre bajo un planificador (`launchd`), y cada dependencia es una cosa más que puede faltar a las 3 de la mañana.
 
