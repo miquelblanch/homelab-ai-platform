@@ -87,6 +87,8 @@ plugins:
             Fiabilidad: Reliability
             Auditoría de seguridad: Security audit
             Decisiones y errores: Decisions and mistakes
+            Apuntes: Notes
+            Métricas de evaluación RAG: RAG evaluation metrics
 
 nav:
   - Inicio: index.md
@@ -97,6 +99,9 @@ nav:
       - learning-log/index.md
       - Un sitio bilingüe con dominio propio: learning-log/2026-11-21-sitio-publico.md
       - Un re-ranker con LLM: learning-log/2026-11-27-reranker-llm.md
+  - Apuntes:
+      - apuntes/index.md
+      - Métricas de evaluación RAG: apuntes/metricas-rag.md
   - Homelab:
       - Visión general: homelab.md
       - Arquitectura: architecture.md
