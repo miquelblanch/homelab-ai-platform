@@ -16,6 +16,25 @@ Where each metric looks, what it needs, whether a formula or an LLM judge comput
 <span><span class="rag-tag rag-tag--judge">LLM judge</span> an LLM gives verdicts, then they are counted</span>
 </div>
 
+## Before you start: six ideas
+
+Every metric on this page rests on these six ideas. If one of them is unclear, the rest takes twice the effort.
+
+**1. A RAG has two parts that fail separately.** The **retriever** searches the corpus and returns pieces of text. The **generator** (the LLM) reads those pieces and writes the answer. When an answer is wrong, the first step is to find out which of the two failed, which is why each has its own metrics. Example: if you ask how to protect the Traefik dashboard and the answer is bad, the retriever may not have found the `basicAuth` page (retriever's fault), or it found it and the LLM ignored it (generator's fault).
+
+**2. Chunk and top k.** A **chunk** is a piece of a document: Traefik's middlewares page split into fragments of a few hundred tokens. The retriever scores every chunk and keeps the **k** best, in order. That **top k** is all the LLM sees. In this page's example, k = 5.
+
+**3. Relevant.** A chunk is **relevant** if it holds information needed to answer. There are two ways to know:
+
+- With **labelled IDs**: in the golden set I note, for each question, which documents answer it. That is what I did in P1. Checking is immediate: the chunk comes from `traefik/basicauth`, that ID is on the list, so it is relevant.
+- With an **LLM judge**: I label no IDs; I write the ideal answer (`expected_output`) and an LLM reads each chunk and decides whether it helps reach it.
+
+**4. Deterministic versus LLM judge.** A **deterministic** metric is a formula: the same input always gives the same number, for free and instantly. An **LLM-judge** metric asks a model for verdicts (yes, no, unsure) and then counts them with a formula. It understands what the text means, but it costs tokens, takes time and can vary a little between runs.
+
+**5. Computed per question, then averaged.** Each metric gives a number between 0 and 1 **for one question**. The number you report is the **mean** over the golden set. My MRR of 0.925 is the mean of 100 values, one per question. So it pays to look at the questions that drop too, not only the mean: in P1, RRF won on average, but on 13 of the 100 questions BM25 or dense search did better.
+
+**6. Threshold.** DeepEval marks each case as passed or failed by comparing the score with a `threshold`, 0.5 by default. The threshold does not change the score; it only decides whether the test passes.
+
 ## The map
 
 Each metric hangs off one stage of the pipeline. Retriever metrics look at the chunk list; generator metrics look at the answer. Below, what the golden set provides.
@@ -115,7 +134,7 @@ MRR only sees the first hit. Contextual Precision sees all of them.
 
 ## One question, every metric
 
-An **illustrative** case built from topics in my corpus (not taken from the real golden set). Every calculation uses this case with k = 5.
+An **illustrative** case built from topics in my corpus (not taken from the real golden set). Every calculation uses this case with k = 5. The cards give the formula and the result; the step-by-step explanation of each metric is further down, in “Each metric, explained”.
 
 <div class="rag-case">
 <div class="rag-qa">
@@ -253,6 +272,208 @@ nDCG = DCG / DCG of the ideal order</pre>
 <div class="rag-rows"><div class="rag-row"><span>MRR</span><div class="rag-meter"><div class="rag-bar"><i class="ret" style="width:50.0%"></i></div><span class="rag-val">0.50</span></div></div><div class="rag-row"><span>nDCG@5</span><div class="rag-meter"><div class="rag-bar"><i class="ret" style="width:49.8%"></i></div><span class="rag-val">0.50</span></div></div><div class="rag-row"><span>Precision@5</span><div class="rag-meter"><div class="rag-bar"><i class="ret" style="width:40.0%"></i></div><span class="rag-val">0.40</span></div></div><div class="rag-row"><span>Recall@5</span><div class="rag-meter"><div class="rag-bar"><i class="ret" style="width:66.7%"></i></div><span class="rag-val">0.67</span></div></div><div class="rag-row"><span>Contextual Precision</span><div class="rag-meter"><div class="rag-bar"><i class="judge" style="width:50.0%"></i></div><span class="rag-val">0.50</span></div></div><div class="rag-row"><span>Contextual Recall</span><div class="rag-meter"><div class="rag-bar"><i class="judge" style="width:66.7%"></i></div><span class="rag-val">0.67</span></div></div><div class="rag-row"><span>Contextual Relevancy</span><div class="rag-meter"><div class="rag-bar"><i class="judge" style="width:41.7%"></i></div><span class="rag-val">0.42</span></div></div><div class="rag-row"><span>Answer Relevancy</span><div class="rag-meter"><div class="rag-bar"><i class="gen" style="width:80.0%"></i></div><span class="rag-val">0.80</span></div></div><div class="rag-row"><span>Faithfulness</span><div class="rag-meter"><div class="rag-bar"><i class="gen" style="width:80.0%"></i></div><span class="rag-val">0.80</span></div></div><div class="rag-row"><span>G-Eval</span><div class="rag-meter"><div class="rag-bar"><i class="gen" style="width:58.0%"></i></div><span class="rag-val">0.58</span></div></div></div>
 <p class="rag-note">The retriever brings back almost everything but in a poor order (MRR 0.50, CP 0.50) and misses one piece (Recall 0.67). The generator stays on topic (AR 0.80) but adds an error the context contradicts (Faithfulness 0.80; 0.60 in strict mode).</p>
 </div>
+
+## Each metric, explained
+
+The cards above give the formula and the number. This section gives what you need to understand them: the question each one answers, a way to picture it, the step-by-step calculation on the Traefik case, when to use it and the traps that are easy to fall into.
+
+### MRR · Mean Reciprocal Rank
+
+**What it answers.** Does the first good result appear near the top?
+
+**Intuition.** Picture someone reading results from the top down who stops as soon as one is useful. MRR measures how far down they have to go. If the first one is useful, full marks. If they have to reach the third, the score drops to a third.
+
+**Step by step.**
+
+1. For each question, find the position of the **first** relevant chunk. In the Traefik case it is position 2 (`traefik/basicauth`).
+2. Compute the reciprocal rank: RR = 1 / position = 1/2 = 0.50. If there is no relevant chunk in the top k, RR = 0.
+3. Average RR over all questions. That is the MRR.
+
+**When to use it.** When one chunk is enough to answer, as in factual questions (“which port does Immich listen on?”). It is also the clearest metric for comparing retrievers with each other, as I did with BM25, dense, RRF and the reranker.
+
+**Common mistakes.**
+
+- It ignores everything after the first hit. A list with relevant chunks at 1, 2 and 3 and another with a relevant chunk only at 1 both get 1.00.
+- It is not linear. Dropping from position 1 to 2 costs 0.50; from 5 to 10 only 0.10. An MRR of 0.50 does **not** mean “the first relevant chunk is at position 2 on average”.
+- It depends on k. If the relevant chunk is at position 11 and k = 10, the question counts as 0.
+
+### nDCG@k · Normalized Discounted Cumulative Gain
+
+**What it answers.** How close is my list to the perfect list, counting **all** relevant chunks and their order?
+
+**Intuition.** Each relevant chunk earns points, but the points are “discounted” the lower it sits: a hit at position 1 is worth 1, at position 5 it is worth 0.39. That sum is then compared with what the ideal list would get, the one that puts every relevant chunk at the very top.
+
+**Step by step.**
+
+1. Give each position a gain: 1 if relevant, 0 if not (binary gain). Traefik case: 0, 1, 0, 1, 0.
+2. Divide each gain by log2(position + 1). The divisors are: position 1 → 1; 2 → 1.58; 3 → 2; 4 → 2.32; 5 → 2.58.
+3. Add up: DCG = 1/1.58 + 1/2.32 = 0.631 + 0.431 = 1.062.
+4. Compute the same number for the ideal list. There are 3 relevant documents, so the ideal puts them at 1, 2 and 3: 1 + 0.631 + 0.5 = 2.131.
+5. Divide: nDCG = 1.062 / 2.131 = 0.50.
+
+**When to use it.** When the answer needs **several** chunks and their order matters. For example, “how do I publish Home Assistant over HTTPS behind Traefik?” needs both Home Assistant's `trusted_proxies` page and Traefik's routers page. Also when you label graded relevance (very useful = 2, somewhat useful = 1).
+
+**Common mistakes.**
+
+- The ideal must be computed from the relevant documents that **exist**, not only the retrieved ones. Some implementations use only the retrieved ones and report an inflated nDCG. Before comparing numbers from two libraries, check they use the same definition.
+- With a single relevant document per question, nDCG and MRR move almost together and it adds little.
+
+### Precision@k
+
+**What it answers.** Of the k chunks I pass to the LLM, what share is useful?
+
+**Intuition.** It is the share of wheat versus chaff in the backpack you hand to the LLM.
+
+**Step by step.** Count the relevant chunks in the top k and divide by k. Traefik case: 2 relevant out of 5 → 0.40.
+
+**When to use it.** To measure noise and cost. Each useless chunk costs tokens and can distract the LLM. If Precision@5 is low, k may be too large.
+
+**Common mistakes.**
+
+- It has a ceiling. If a question has only 1 relevant document in the whole corpus, the best possible Precision@5 is 1/5 = 0.20. That low score is not the retriever's fault.
+- It ignores order: a relevant chunk at position 1 or 5 counts the same.
+
+### Recall@k
+
+**What it answers.** Of everything needed to answer, what share reaches the top k?
+
+**Intuition.** It is the “is everything in the backpack?” question. If a piece is missing, the LLM cannot use it, however good it is.
+
+**Step by step.** Count the relevant chunks in the top k and divide by the total relevant documents for that question in the golden set. Traefik case: 2 of 3 arrive (`traefik/htpasswd` is missing) → 0.67.
+
+**When to use it.** It is the ceiling of the whole RAG: what is not retrieved cannot be answered well, unless the LLM knows it from memory, which is exactly what you want to avoid. Use it to pick k: raise k until recall stops improving.
+
+**Common mistakes.**
+
+- It rises on its own when you raise k. With k = 50 recall is high, but the context fills with noise (watch Precision@k at the same time).
+- It needs to know **all** relevant documents. If the golden set forgot to label one, recall looks worse than it is.
+
+### Contextual Precision (DeepEval)
+
+**What it answers.** Are the useful chunks on top, **all** of them?
+
+**Intuition.** It is MRR's older sibling. MRR only looks at the first hit; Contextual Precision looks at every hit and asks it “how much junk was above you?”. In information retrieval it is called *average precision*; DeepEval computes it with an LLM judge instead of IDs.
+
+**Step by step.**
+
+1. The judge reads `input`, `expected_output` and each chunk, and marks each chunk yes or no: did it help reach the ideal answer? Traefik case: no, yes, no, yes, no.
+2. At each position marked yes, compute the precision so far: hits so far / position. Position 2: 1/2 = 0.50. Position 4: 2/4 = 0.50.
+3. Average those values: (0.50 + 0.50) / 2 = 0.50.
+
+**When to use it.** To evaluate order, for example a reranker, when you have ideal answers but no labelled IDs. Order matters because LLMs tend to make less use of what sits in the middle of a long context.
+
+**Common mistakes.**
+
+- It divides by the relevant chunks **retrieved**, not those that exist. If the retriever brings only 1 relevant chunk and puts it first, it scores 1.00 even if three others are missing. Always read it together with Contextual Recall.
+- If no relevant chunk arrives, it is 0.
+- A “half useful” chunk can get yes in one run and no in another. With few questions, that judge noise matters.
+
+### Contextual Recall (DeepEval)
+
+**What it answers.** Does the context contain everything the ideal answer says?
+
+**Intuition.** Take the ideal answer, read it sentence by sentence, and for each sentence ask: “which chunk could I have got this from?”. If a sentence comes from no chunk, the context is missing something.
+
+**Step by step.**
+
+1. The judge splits `expected_output` into sentences. Traefik case: (1) basicAuth, (2) htpasswd, (3) dashboard router.
+2. For each sentence it decides whether it can be attributed to some chunk: (1) yes, chunk 2; (2) no; (3) yes, chunk 4.
+3. Attributable sentences / total = 2/3 = 0.67.
+
+**When to use it.** It is Recall@k for when you have no labelled IDs. Very useful when changing the chunking: if a document is cut badly, the key sentence ends up split and stops being attributable.
+
+**Common mistakes.**
+
+- It depends on the quality of `expected_output`. If the ideal answer includes something you know but that is in no document of the corpus, the metric unfairly blames the retriever.
+- A long sentence that mixes two facts is judged as a whole: if only one is in the context, the verdict can go either way.
+
+### Contextual Relevancy (DeepEval)
+
+**What it answers.** What share of the text the LLM receives has to do with the question?
+
+**Intuition.** It is Precision@k at sentence level. It does not ask whether the whole chunk is useful, but what proportion of what it says is on point.
+
+**Step by step.**
+
+1. The judge splits each chunk into statements. Traefik case: 2 + 3 + 2 + 3 + 2 = 12 statements.
+2. It marks each statement as relevant or not to `input`. 5 come out relevant: 3 from the basicAuth chunk and 2 from the dashboard one.
+3. Relevant / total, pooling all chunks: 5/12 = 0.42.
+
+**When to use it.** To tune chunk size and k: large chunks drag in many off-topic sentences. Since it needs no `expected_output`, it can run on real questions in production.
+
+**Common mistakes.**
+
+- A useful but long chunk lowers the score even when the retriever got it right.
+- It tends to be low even in good systems. Compare it with your own baseline, not with an absolute value.
+
+### Answer Relevancy (DeepEval)
+
+**What it answers.** Does the answer address what I asked, or does it wander off?
+
+**Intuition.** Picture underlining every sentence of the answer and asking “does this answer my question?”. The score is the underlined share.
+
+**Step by step.**
+
+1. The judge splits `actual_output` into statements. Traefik case: 5.
+2. It marks each as yes, no or borderline (unsure). Yes: basicAuth, htpasswd, plain text, router. No: the Immich one.
+3. (Yes + borderline) / total = 4/5 = 0.80.
+
+**When to use it.** To catch answers that ramble or pad. It needs neither context nor an ideal answer, so it also works in production.
+
+**Common mistakes.**
+
+- It does not measure truth. “You can write the password in plain text” is false and dangerous, but on topic, so it counts as relevant. Truth is Faithfulness's job.
+- Useful caveats (“keep in mind that…”) tend to come out borderline and pass.
+
+### Faithfulness (DeepEval)
+
+**What it answers.** Does the answer say something the context contradicts?
+
+**Intuition.** It is the hallucination detector **relative to the context**. The judge acts as a fact-checker: it takes each claim in the answer and checks it against what the chunks say.
+
+**Step by step.**
+
+1. The judge extracts the “truths” from `retrieval_context` (for example, “passwords are hashed”).
+2. It extracts the claims from `actual_output`. Traefik case: 5.
+3. For each claim it gives a verdict: **yes** (agrees), **no** (contradicts) or **borderline** (the context says nothing). Here: basicAuth yes, htpasswd borderline, plain text **no**, router yes, Immich yes.
+4. By default yes and borderline pass: 4/5 = 0.80. With `penalize_ambiguous_claims=True` only yes passes: 3/5 = 0.60.
+
+**When to use it.** It is the key generator metric in a RAG. If the retriever improves and Faithfulness does not rise, the model is not using the context.
+
+**Common mistakes.**
+
+- In default mode it only punishes contradictions, not what the model makes up without the context mentioning it. “Immich uses port 2283” would pass as borderline even if no chunk says so. To punish unsupported claims, set `penalize_ambiguous_claims=True`.
+- Faithful is not the same as correct. If the retrieved chunk is outdated, a faithful answer will be too.
+
+### G-Eval (DeepEval)
+
+**What it answers.** Whatever you ask it.
+
+**Intuition.** It is a teacher grading with your rubric. You write the criterion and the LLM gives a score from 0 to 10.
+
+**Step by step.**
+
+1. You write a `criteria` in natural language, or the list of `evaluation_steps` directly.
+2. If you only gave the criterion, the judge generates the evaluation steps.
+3. You choose which fields it reads with `evaluation_params` (for example `input`, `actual_output` and `expected_output`) and the judge gives a score from 0 to 10.
+4. If the provider returns logprobs, the score is not the number it wrote but the mean weighted by the probability of each number. Traefik case (made-up probabilities): 6 with 0.6, 5 with 0.3, 7 with 0.1 → 5.8.
+5. Normalise to 0–1: 5.8 / 10 = 0.58.
+
+**When to use it.** When no standard metric measures what you care about: that the answer is correct against the ideal one, that it cites the source document, that it answers in Spanish or that it gives the exact `docker compose` command.
+
+**Common mistakes.**
+
+- A vague criterion gives unstable scores. Fix the `evaluation_steps` so the metric is reproducible between runs.
+- Judges tend to reward long, well-written answers even when they are not better.
+- Without logprobs the score is an integer and noisier.
+
+### Reading them in pairs
+
+No single metric tells the whole story. The useful pairs are:
+
+- **Contextual Recall + Contextual Precision**: whether everything needed is there, and whether it is on top. High CP with low CR means “it orders well the little it brings”.
+- **Recall@k + Precision@k**: how much of what is needed arrives versus how much noise comes with it. As k rises, the first goes up and the second goes down.
+- **Faithfulness + Answer Relevancy**: whether the answer is faithful to the context and whether it answers the question. In the Traefik case, AR 0.80 with Faithfulness 0.60 (strict mode) says: on topic, but it adds things the context does not back.
 
 ## What to change when one drops
 
