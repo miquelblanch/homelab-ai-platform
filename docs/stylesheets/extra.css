@@ -1,4 +1,4 @@
-/* Base styles. The active look & feel («Libro») is the last section of this
+/* Base styles. The active look & feel («Terminal») is the last section of this
    file and overrides the palette and accents defined here.
    CSS only: no JavaScript. */
 
@@ -846,184 +846,97 @@
 .md-typeset .rag-bar--tall { height: 16px; border-radius: 4px; }
 .md-typeset .rag-bar--tall > i { border-radius: 4px; }
 
-/* ==== Look & feel «Libro» (29-11-2026) ==================================
-   Printed-book look: EB Garamond everywhere (theme.font in mkdocs.yml),
-   small caps, justified intro, drop cap and a ❧ fleuron. Forest green on
-   cream; warm near-black in dark mode. Loaded last so it overrides the
-   palette and accents above. Every colour is a token for both schemes,
-   including --pg-*, --rd-* and --rag-surface* used by the hooks' HTML/SVG.
+/* ==== Look & feel «Terminal» (29-11-2026) ===============================
+   An engineer's notebook in a console: JetBrains Mono for titles, tabs and
+   figures (theme.font: IBM Plex Sans for text), "$" and "##" prompts, the
+   home intro framed as a terminal window. Phosphor green and amber on near
+   black in dark mode; ink green on paper in light mode. Loaded last so it
+   overrides the palette and accents above. Every colour is a token for both
+   schemes, including --pg-*, --rd-* and --rag-* used by the hooks' HTML/SVG.
    CSS only: no JavaScript. */
 :root,
 [data-md-color-scheme="default"] {
-  --md-default-bg-color: #f6f1e7;
-  --md-default-fg-color: #2a241c;
-  --md-default-fg-color--light: #6b6152;
-  --md-default-fg-color--lighter: color-mix(in srgb, #6b6152 60%, #f6f1e7);
-  --md-default-fg-color--lightest: #e0d6c3;
-  --md-primary-fg-color: #f6f1e7;
-  --md-primary-fg-color--light: #f6f1e7;
-  --md-primary-fg-color--dark: #efe8da;
-  --md-primary-bg-color: #2a241c;
-  --md-primary-bg-color--light: #6b6152;
-  --md-accent-fg-color: #2f5d3a;
-  --md-typeset-a-color: #2f5d3a;
-  --md-code-bg-color: #efe8da;
-  --md-code-fg-color: #2a241c;
-  --accent-2: #8a5a1a;
-  --hero-bg: #efe8da;
-  --card: #efe8da;
-  --line: #e0d6c3;
-  --pg-track: #e0d6c3;
-  --pg-card: #efe8da;
-  --pg-line: #e0d6c3;
-  --pg-muted: #6b6152;
-  --pg-on-fill: #f6f1e7;
-  --pg-fill-a: #2f5d3a;
-  --pg-fill-b: #8a5a1a;
-  --pg-todo: color-mix(in srgb, #6b6152 45%, #f6f1e7);
-  --pg-late: #8a5a1a;
-  --rd-now-fill: color-mix(in srgb, #2f5d3a 18%, transparent);
-  --rd-target: #8a5a1a;
-  --rd-grid: #e0d6c3;
-  --rag-surface: #efe8da;
-  --rag-surface-2: color-mix(in srgb, #e0d6c3 50%, #efe8da);
-  --rag-line: #e0d6c3;
-  --rag-fg: #2a241c;
-  --rag-muted: #6b6152;
+  --md-default-bg-color: #f5f4ee;
+  --md-primary-fg-color: #f5f4ee;
+  --md-primary-fg-color--dark: #ecebe3;
+  --md-primary-bg-color: #151915;
+  --md-accent-fg-color: #0b7a3e;
+  --md-typeset-a-color: #0b7a3e;
+  --accent-2: #b86e00;
+  --hero-bg: #ecebe3;
+  --pg-track: #e2e1d8;
+  --pg-card: #ecebe3;
+  --pg-line: #d3d2c8;
+  --pg-muted: #5c6158;
+  --pg-fill-a: #0b7a3e;
+  --pg-fill-b: #b86e00;
+  --pg-todo: #c2c1b6;
+  --rd-now-fill: rgba(11, 122, 62, .15);
+  --rd-target: #b86e00;
+  --rd-grid: #d3d2c8;
+  --rag-surface: #fbfaf6;
+  --rag-surface-2: #ecebe3;
+  --rag-line: #d3d2c8;
 }
 
 [data-md-color-scheme="slate"] {
-  --md-default-bg-color: #15130f;
-  --md-default-fg-color: #ece4d4;
-  --md-default-fg-color--light: #b3a891;
-  --md-default-fg-color--lighter: color-mix(in srgb, #b3a891 60%, #15130f);
-  --md-default-fg-color--lightest: #302a21;
-  --md-primary-fg-color: #15130f;
-  --md-primary-fg-color--light: #15130f;
-  --md-primary-fg-color--dark: #1d1a15;
-  --md-primary-bg-color: #ece4d4;
-  --md-primary-bg-color--light: #b3a891;
-  --md-accent-fg-color: #9ccf9f;
-  --md-typeset-a-color: #9ccf9f;
-  --md-code-bg-color: #1d1a15;
-  --md-code-fg-color: #ece4d4;
-  --accent-2: #e0b36e;
-  --hero-bg: #1d1a15;
-  --card: #1d1a15;
-  --line: #302a21;
-  --pg-track: #302a21;
-  --pg-card: #1d1a15;
-  --pg-line: #302a21;
-  --pg-muted: #b3a891;
-  --pg-on-fill: #15130f;
-  --pg-fill-a: #9ccf9f;
-  --pg-fill-b: #e0b36e;
-  --pg-todo: color-mix(in srgb, #b3a891 45%, #15130f);
-  --pg-late: #e0b36e;
-  --rd-now-fill: color-mix(in srgb, #9ccf9f 18%, transparent);
-  --rd-target: #e0b36e;
-  --rd-grid: #302a21;
-  --rag-surface: #1d1a15;
-  --rag-surface-2: color-mix(in srgb, #302a21 50%, #1d1a15);
-  --rag-line: #302a21;
-  --rag-fg: #ece4d4;
-  --rag-muted: #b3a891;
-  --md-hue: 0;
-}
-
-.md-header,
-.md-tabs {
-  background-color: var(--md-default-bg-color);
-  color: var(--md-default-fg-color)
+  --md-default-bg-color: #0b0e0c;
+  --md-default-fg-color: #d6e2d8;
+  --md-default-fg-color--light: #9fb0a3;
+  --md-default-fg-color--lighter: #5d6b61;
+  --md-default-fg-color--lightest: #1f2822;
+  --md-primary-fg-color: #0b0e0c;
+  --md-primary-fg-color--dark: #070908;
+  --md-primary-bg-color: #d6e2d8;
+  --md-accent-fg-color: #3ee08f;
+  --md-typeset-a-color: #3ee08f;
+  --md-code-bg-color: #111713;
+  --accent-2: #f2b84b;
+  --hero-bg: #0f1511;
+  --pg-track: #1c241f;
+  --pg-card: #0f1511;
+  --pg-line: #1f2822;
+  --pg-muted: #93a497;
+  --pg-on-fill: #0b0e0c;
+  --pg-fill-a: #3ee08f;
+  --pg-fill-b: #f2b84b;
+  --pg-todo: #2f3a33;
+  --rd-now-fill: rgba(62, 224, 143, .18);
+  --rd-target: #f2b84b;
+  --rd-grid: #223029;
+  --rag-surface: #0f1511;
+  --rag-surface-2: #151d18;
+  --rag-line: #223029;
+  --rag-fg: #d6e2d8;
+  --rag-muted: #93a497;
 }
 
 .md-header {
   border-top: none;
-  border-image: none
+  border-image: none;
+  border-bottom: 1px solid var(--md-default-fg-color--lightest)
 }
 
-.md-search__form {
-  background-color: var(--line)
-}
-
-.md-typeset {
-  font-size: .86rem;
-  line-height: 1.7
-}
-
-.md-header__title {
-  font-family: var(--hf);
-  font-weight: 600;
-  font-size: 1rem
-}
-
+.md-header__title,
+.md-tabs__link,
 .md-typeset h1,
 .md-typeset h2,
-.md-typeset h3 {
-  font-family: var(--hf);
-  letter-spacing: -.01em
+.md-typeset h3,
+.md-typeset table:not([class]) th,
+.md-nav__title,
+.pstate,
+.md-typeset .pg-big {
+  font-family: var(--md-code-font-family)
 }
 
-.md-typeset h1 {
-  font-weight: var(--hw, 700);
-  font-size: 2.4rem;
-  line-height: 1.1
+.md-header__title .md-header__topic:first-child::before {
+  content: "~/";
+  color: var(--md-accent-fg-color)
 }
 
-.md-typeset h2 {
-  font-weight: 600;
-  font-size: 1.35rem;
-  padding-left: 0
-}
-
-.md-typeset h2::before {
-  display: none
-}
-
-.md-typeset .hero {
-  background: transparent;
-  border-radius: 0;
-  padding: 1rem 0 1.2rem
-}
-
-.md-typeset .hero h1 {
-  font-size: 3.3rem;
-  margin-bottom: .2rem
-}
-
-.md-typeset .hero .tagline {
-  background: none;
-  color: var(--md-accent-fg-color);
-  font-family: var(--hf);
-  font-weight: 400;
-  font-size: 1.3rem
-}
-
-.md-typeset .grid.cards>ul>li,
-.md-typeset .grid>.card {
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none
-}
-
-.md-typeset .grid.cards .lg {
-  color: var(--md-default-fg-color--light)
-}
-
-.md-typeset .grid.cards strong {
-  font-family: var(--hf);
-  font-size: 1.05rem
-}
-
-.md-typeset table:not([class]) {
-  border-radius: 0
-}
-
-.md-typeset .rd,
-.md-typeset .rag-scroll,
-.md-typeset .pg-kpi,
-.md-typeset .md-button {
-  border-radius: 0
+.md-tabs__link {
+  text-transform: lowercase;
+  font-size: .7rem
 }
 
 .md-tabs__item--active .md-tabs__link {
@@ -1031,93 +944,90 @@
   color: var(--md-accent-fg-color)
 }
 
-@media screen and (max-width:44.9375em) {
-  .md-typeset .hero h1 {
-    font-size: 2.4rem
-  }
-}
-
-:root {
-  --hf: "EB Garamond", Garamond, serif;
-  --hw: 500
-}
-
-.md-typeset {
-  font-size: .9rem
-}
-
-.md-tabs {
-  border-bottom: 1px solid var(--line)
-}
-
-.md-tabs__link {
-  font-variant: small-caps;
-  letter-spacing: .08em;
-  font-size: .82rem;
-  font-family: var(--hf)
-}
-
-.md-tabs__item--active .md-tabs__link {
-  font-style: italic
-}
-
-.md-typeset .hero {
-  text-align: center
-}
-
-.md-typeset .hero h1 {
-  font-size: 3.6rem;
-  font-weight: 500
-}
-
-.md-typeset .hero .tagline {
-  font-style: italic
-}
-
-.md-typeset .hero::after {
-  content: "❧";
-  display: block;
-  text-align: center;
-  font-size: 1.6rem;
-  color: var(--md-accent-fg-color);
-  margin-top: .6rem
-}
-
-.md-typeset .hero>p:not(.tagline) {
-  text-align: justify;
-  hyphens: auto
+.md-tabs__item--active .md-tabs__link::before {
+  content: "> "
 }
 
 .md-typeset h1 {
-  font-weight: 500
+  font-weight: 700;
+  letter-spacing: -.02em
+}
+
+.md-typeset h1::before {
+  content: "$ ";
+  color: var(--md-accent-fg-color)
 }
 
 .md-typeset h2 {
-  font-variant: small-caps;
-  letter-spacing: .06em;
-  font-weight: 500;
-  font-size: 1.5rem;
-  text-align: center
+  padding-left: 0;
+  font-size: 1.05rem
 }
 
-.md-typeset h2::after {
-  content: "";
-  display: block;
-  width: 3rem;
-  margin: .3rem auto 0;
-  border-bottom: 1px solid var(--md-accent-fg-color)
+.md-typeset h2::before {
+  content: "## ";
+  position: static;
+  background: none;
+  width: auto;
+  color: var(--accent-2)
 }
 
-.md-typeset .grid.cards>ul>li {
-  border: none;
-  border-top: 1px solid var(--line)
+.md-typeset .hero {
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 4px;
+  position: relative;
+  padding-top: 2.2rem
 }
 
-.md-typeset .hero>p:nth-of-type(2)::first-letter {
-  float: left;
-  font-family: var(--hf);
-  font-size: 3.2em;
-  line-height: .85;
-  padding: .06em .1em 0 0;
+.md-typeset .hero::before {
+  content: "● ● ●   miquel@homelab: ~";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: .35rem .8rem;
+  font: 600 .62rem var(--md-code-font-family);
+  color: var(--md-default-fg-color--light);
+  border-bottom: 1px solid var(--md-default-fg-color--lightest)
+}
+
+.md-typeset .hero h1 {
+  font-size: 2.1rem
+}
+
+.md-typeset .hero .tagline {
+  background: none;
+  color: var(--md-accent-fg-color);
+  font-family: var(--md-code-font-family);
+  font-size: .95rem
+}
+
+.md-typeset .hero .tagline::after {
+  content: "▌";
+  animation: none;
   color: var(--md-accent-fg-color)
+}
+
+.md-typeset .grid.cards>ul>li,
+.md-typeset .grid>.card {
+  border-radius: 4px;
+  border-style: dashed;
+  background: var(--hero-bg)
+}
+
+.md-typeset .grid.cards>ul>li:hover {
+  border-style: solid
+}
+
+.md-typeset .md-button {
+  border-radius: 2px;
+  font-family: var(--md-code-font-family)
+}
+
+.md-typeset table:not([class]) {
+  border-radius: 2px
+}
+
+.md-typeset .rd,
+.md-typeset .rag-scroll {
+  border-radius: 4px
 }

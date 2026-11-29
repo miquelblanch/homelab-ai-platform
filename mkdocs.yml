@@ -11,7 +11,7 @@ theme:
   custom_dir: overrides
   language: es
   font:
-    text: EB Garamond
+    text: IBM Plex Sans
     code: JetBrains Mono
   # Colours are "custom" so docs/stylesheets/extra.css defines them.
   palette:
