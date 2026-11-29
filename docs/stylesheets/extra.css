@@ -331,6 +331,7 @@
 }
 .md-typeset .pg-kpi--ahead .pg-kpi-v { color: var(--pg-fill-b); }
 .md-typeset .pg-kpi--late .pg-kpi-v { color: var(--pg-late); }
+.md-typeset .pg-kpi--wait .pg-kpi-v { font-size: 0.95rem; color: var(--pg-muted); }
 .md-typeset .pg-kpi-s {
   font-size: 0.68rem;
   line-height: 1.35;
