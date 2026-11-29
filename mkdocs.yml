@@ -11,7 +11,7 @@ theme:
   custom_dir: overrides
   language: es
   font:
-    text: Inter
+    text: EB Garamond
     code: JetBrains Mono
   # Colours are "custom" so docs/stylesheets/extra.css defines them.
   palette:
