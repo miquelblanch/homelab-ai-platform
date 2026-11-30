@@ -15,7 +15,7 @@
 # ritmo_plan: planned hours per week (roadmap §8), shown next to the real pace
 ritmo_plan: 7
 
-actualizado: 2026-11-26
+actualizado: 2026-11-30
 
 proyectos:
   - id: P0
@@ -41,7 +41,7 @@ proyectos:
     plan_fin: 2027-02-28
     inicio: 2026-11-22
     horas_plan: 55
-    horas: 2
+    horas: 7
     resultado:
       es: "Case study: ¿ayuda de verdad la búsqueda híbrida?"
       en: "Case study: does hybrid retrieval actually help?"
