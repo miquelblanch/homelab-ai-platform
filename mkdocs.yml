@@ -11,6 +11,8 @@ theme:
   custom_dir: overrides
   # Terminal-style ">_" favicon (SVG). PNG and Apple fallbacks in overrides/main.html.
   favicon: assets/favicon.svg
+  # Same ">_" icon as the header logo (replaces Material's default book).
+  logo: assets/favicon.svg
   language: es
   font:
     text: IBM Plex Sans
