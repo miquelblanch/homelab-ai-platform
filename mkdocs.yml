@@ -9,6 +9,8 @@ theme:
   name: material
   # Template overrides (language flags). HTML/Jinja only, no JS.
   custom_dir: overrides
+  # Terminal-style ">_" favicon (SVG). PNG and Apple fallbacks in overrides/main.html.
+  favicon: assets/favicon.svg
   language: es
   font:
     text: IBM Plex Sans

@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+
+{#- Favicon fallbacks for browsers without SVG favicon support (older
+    Safari) and for the iOS home screen. The SVG one comes from
+    theme.favicon in mkdocs.yml. -#}
+{% block extrahead %}
+  {{ super() }}
+  <link rel="icon" type="image/png" sizes="32x32" href="{{ 'assets/favicon-32.png' | url }}">
+  <link rel="apple-touch-icon" sizes="180x180" href="{{ 'assets/apple-touch-icon.png' | url }}">
+{% endblock %}
