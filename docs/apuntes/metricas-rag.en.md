@@ -461,6 +461,42 @@ The cards above give the formula and the number. This section gives what you nee
 
 **When to use it.** When no standard metric measures what you care about: that the answer is correct against the ideal one, that it cites the source document, that it answers in Spanish or that it gives the exact `docker compose` command.
 
+**Parameters.** The ones the course uses (section 5), plus the ones worth knowing:
+
+| Parameter | What it is | Example / default |
+| --- | --- | --- |
+| `name` | Metric name in the reports | `"Correctness"` |
+| `criteria` | What you check, in one sentence. If given, the judge generates the steps | “Does the actual output convey the same facts as the expected output? Wording may differ; wrong facts may not” |
+| `evaluation_steps` | Alternative to `criteria`: you write the steps. Gives more stable scores between runs | `["Compare the facts in actual_output with expected_output", "Penalise missing or contradicted facts"]` |
+| `evaluation_params` | Which test-case fields the judge reads (`SingleTurnParams`) | `INPUT`, `ACTUAL_OUTPUT`, `EXPECTED_OUTPUT`; for faithfulness, `RETRIEVAL_CONTEXT` |
+| `threshold` | Minimum score to pass. Passes if `score >= threshold` | Default 0.5. The course uses 0.8 for correctness |
+| `model` | The judge LLM | `OpenAIModel(model="gpt-6-luna")` |
+| `strict_mode` | Sets the threshold to 1: perfect or fail | `False` |
+| `rubric` | Optional: what each score band means | `0–3` wrong, `4–7` partial, `8–10` correct |
+
+```python
+correctness = GEval(
+    name="Correctness",
+    criteria="Does the actual output convey the same facts as the expected output? Wording may differ; wrong or missing facts may not.",
+    evaluation_params=[
+        SingleTurnParams.INPUT,
+        SingleTurnParams.ACTUAL_OUTPUT,
+        SingleTurnParams.EXPECTED_OUTPUT,
+    ],
+    threshold=0.8,
+    model=OpenAIModel(model="gpt-6-luna"),
+)
+```
+
+The test case needs `expected_output`: in P1 it is the golden set's `answer` field.
+
+**What I learned in the course.**
+
+- DeepEval has no ready-made correctness metric. Answer Relevancy scores “the capital of India is Mumbai” well because it is on topic. Correctness is built with G-Eval.
+- The lecture titled “custom Faithfulness” actually builds Correctness (it compares with `expected_output`). Faithfulness compares with `retrieval_context`.
+- In the demo, a score of 0.80 with threshold 0.80 failed. In the 4.3.6 code the rule is `score >= threshold`, so most likely the real score was 0.7999… shown rounded. Avoid putting the threshold exactly on a round value the judge often gives.
+- `gpt-6-luna` returns no logprobs, so with it the score is the one the judge writes (steps of 0.1) and is noisier.
+
 **Common mistakes.**
 
 - A vague criterion gives unstable scores. Fix the `evaluation_steps` so the metric is reproducible between runs.

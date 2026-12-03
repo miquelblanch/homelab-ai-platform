@@ -461,6 +461,42 @@ Las fichas de arriba dan la fórmula y el número. Aquí va lo que hace falta pa
 
 **Cuándo usarla.** Cuando ninguna métrica estándar mide lo que te importa: que la respuesta sea correcta frente a la ideal, que cite el documento de origen, que responda en español o que dé el comando `docker compose` exacto.
 
+**Parámetros.** Los que usa el curso (sección 5), más los que conviene conocer:
+
+| Parámetro | Qué es | Ejemplo / valor por defecto |
+| --- | --- | --- |
+| `name` | Nombre de la métrica en los informes | `"Correctness"` |
+| `criteria` | Qué compruebas, en una frase. Si lo das, el juez genera los pasos | «¿La respuesta transmite la misma información factual que la esperada? Diferencias de redacción sí; hechos erróneos no» |
+| `evaluation_steps` | Alternativa a `criteria`: tú escribes los pasos. Da notas más estables entre ejecuciones | `["Compara los hechos de actual_output con expected_output", "Penaliza los hechos que falten o se contradigan"]` |
+| `evaluation_params` | Qué campos del caso de prueba lee el juez (`SingleTurnParams`) | `INPUT`, `ACTUAL_OUTPUT`, `EXPECTED_OUTPUT`; para fidelidad, `RETRIEVAL_CONTEXT` |
+| `threshold` | Nota mínima para aprobar. Aprueba si `score >= threshold` | Por defecto 0,5. El curso usa 0,8 para corrección |
+| `model` | El LLM juez | `OpenAIModel(model="gpt-6-luna")` |
+| `strict_mode` | Pone el umbral a 1: o perfecto o suspende | `False` |
+| `rubric` | Opcional: qué significa cada tramo de nota | `0–3` incorrecta, `4–7` parcial, `8–10` correcta |
+
+```python
+correctness = GEval(
+    name="Correctness",
+    criteria="Does the actual output convey the same facts as the expected output? Wording may differ; wrong or missing facts may not.",
+    evaluation_params=[
+        SingleTurnParams.INPUT,
+        SingleTurnParams.ACTUAL_OUTPUT,
+        SingleTurnParams.EXPECTED_OUTPUT,
+    ],
+    threshold=0.8,
+    model=OpenAIModel(model="gpt-6-luna"),
+)
+```
+
+El caso de prueba necesita `expected_output`: en P1 es el campo `answer` del golden set.
+
+**Lo que aprendí en el curso.**
+
+- DeepEval no trae una métrica de corrección ya hecha. Answer Relevancy da buena nota a «la capital de la India es Bombay» porque está en tema. La corrección se construye con G-Eval.
+- La lección titulada «custom Faithfulness» construye en realidad Correctness (compara con `expected_output`). Faithfulness compara con `retrieval_context`.
+- En la demo, una nota de 0,80 con umbral 0,80 suspendió. En el código de 4.3.6 la regla es `score >= threshold`, así que lo más probable es que la nota real fuera 0,7999… y se mostrara redondeada. Conviene no poner el umbral justo en un valor redondo que el juez da a menudo.
+- `gpt-6-luna` no devuelve logprobs, así que con él la nota es la que escribe el juez (pasos de 0,1) y es más ruidosa.
+
 **Errores típicos.**
 
 - Un criterio vago da notas inestables. Fija los `evaluation_steps` para que la métrica sea reproducible entre ejecuciones.
