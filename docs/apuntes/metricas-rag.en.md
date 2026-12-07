@@ -511,6 +511,41 @@ No single metric tells the whole story. The useful pairs are:
 - **Recall@k + Precision@k**: how much of what is needed arrives versus how much noise comes with it. As k rises, the first goes up and the second goes down.
 - **Faithfulness + Answer Relevancy**: whether the answer is faithful to the context and whether it answers the question. In the Traefik case, AR 0.80 with Faithfulness 0.60 (strict mode) says: on topic, but it adds things the context does not back.
 
+## What the P1 exercises taught me
+
+These notes say what each metric measures. The DeepEval course exercises on my own corpus (December 2026, judge `gpt-6-luna`) showed where each one fails. Four lessons:
+
+<div class="rag-grid">
+<div class="rag-panel">
+<h4>1 · Relevant is not correct</h4>
+<div class="rag-rows"><div class="rag-row rag-row--wide"><span>A · complete<br><span class="rag-note">Answer Relevancy</span></span><div class="rag-meter rag-meter--wide"><div class="rag-bar"><i class="judge" style="width:100.0%"></i></div><span class="rag-val">1.00</span></div></div><div class="rag-row rag-row--wide"><span>A · complete<br><span class="rag-note">G-Eval Correctness</span></span><div class="rag-meter rag-meter--wide"><div class="rag-bar"><i class="gen" style="width:100.0%"></i></div><span class="rag-val">1.00</span></div></div><div class="rag-row rag-row--wide"><span>B · no deprecation<br><span class="rag-note">Answer Relevancy</span></span><div class="rag-meter rag-meter--wide"><div class="rag-bar"><i class="judge" style="width:100.0%"></i></div><span class="rag-val">1.00</span></div></div><div class="rag-row rag-row--wide"><span>B · no deprecation<br><span class="rag-note">G-Eval Correctness</span></span><div class="rag-meter rag-meter--wide"><div class="rag-bar"><i class="gen" style="width:60.0%"></i></div><span class="rag-val">0.60</span></div></div><div class="rag-row rag-row--wide"><span>C · off topic<br><span class="rag-note">Answer Relevancy</span></span><div class="rag-meter rag-meter--wide"><div class="rag-bar"><i class="judge" style="width:100.0%"></i></div><span class="rag-val">1.00</span></div></div><div class="rag-row rag-row--wide"><span>C · off topic<br><span class="rag-note">G-Eval Correctness</span></span><div class="rag-meter rag-meter--wide"><div class="rag-bar"><i class="gen" style="width:10.0%"></i></div><span class="rag-val">0.10</span></div></div></div>
+<p class="rag-note">Question q001, same judge. Answer Relevancy gives 1.00 even to an answer that does not answer (and makes up its reason). G-Eval against the ideal answer separates all three. The metric was the problem, not the model.</p>
+</div>
+<div class="rag-panel">
+<h4>2 · Right document, wrong chunk</h4>
+<div class="rag-rows"><div class="rag-row rag-row--wide"><span>q027<br><span class="rag-note">RRF chunk</span></span><div class="rag-meter rag-meter--wide"><div class="rag-bar"><i class="judge" style="width:1.5%"></i></div><span class="rag-val">0.00</span></div></div><div class="rag-row rag-row--wide"><span>q027<br><span class="rag-note">evidence chunk</span></span><div class="rag-meter rag-meter--wide"><div class="rag-bar"><i class="ret" style="width:100.0%"></i></div><span class="rag-val">1.00</span></div></div><div class="rag-row rag-row--wide"><span>q032<br><span class="rag-note">RRF chunk</span></span><div class="rag-meter rag-meter--wide"><div class="rag-bar"><i class="judge" style="width:1.5%"></i></div><span class="rag-val">0.00</span></div></div><div class="rag-row rag-row--wide"><span>q032<br><span class="rag-note">evidence chunk</span></span><div class="rag-meter rag-meter--wide"><div class="rag-bar"><i class="ret" style="width:100.0%"></i></div><span class="rag-val">1.00</span></div></div><div class="rag-row rag-row--wide"><span>q083<br><span class="rag-note">RRF chunk</span></span><div class="rag-meter rag-meter--wide"><div class="rag-bar"><i class="judge" style="width:1.5%"></i></div><span class="rag-val">0.00</span></div></div><div class="rag-row rag-row--wide"><span>q083<br><span class="rag-note">evidence chunk</span></span><div class="rag-meter rag-meter--wide"><div class="rag-bar"><i class="ret" style="width:100.0%"></i></div><span class="rag-val">1.00</span></div></div></div>
+<p class="rag-note">Contextual Recall. In 3 of 6 questions the right document was already in the top 5, but with the wrong chunk (for q083, the introduction). Swapping only the chunk takes all 6 to 1.00. MRR misses it: q083 has MRR 1.</p>
+</div>
+<div class="rag-panel">
+<h4>3 · The judge reasons well but scores alike</h4>
+<div class="rag-rows"><div class="rag-row rag-row--wide"><span>q001<br><span class="rag-note">my label: wrong</span></span><div class="rag-meter rag-meter--wide"><div class="rag-bar"><i class="judge" style="width:80.0%"></i></div><span class="rag-val">0.80</span></div></div><div class="rag-row rag-row--wide"><span>q002<br><span class="rag-note">my label: wrong</span></span><div class="rag-meter rag-meter--wide"><div class="rag-bar"><i class="judge" style="width:80.0%"></i></div><span class="rag-val">0.80</span></div></div><div class="rag-row rag-row--wide"><span>q004<br><span class="rag-note">my label: ok</span></span><div class="rag-meter rag-meter--wide"><div class="rag-bar"><i class="gen" style="width:80.0%"></i></div><span class="rag-val">0.80</span></div></div><div class="rag-row rag-row--wide"><span>q003<br><span class="rag-note">my label: wrong</span></span><div class="rag-meter rag-meter--wide"><div class="rag-bar"><i class="judge" style="width:1.5%"></i></div><span class="rag-val">0.00</span></div></div></div>
+<p class="rag-note">G-Eval Correctness against my 10 labels: 8/10 agree. Its reasons do see what is missing in q001 and q002, yet it gives them the same 0.80 as q004, which is right. No threshold separates the three. Calibrating = reading reasons and scale, not just counting matches.</p>
+</div>
+<div class="rag-panel">
+<h4>4 · Faithfulness misses invented facts</h4>
+<div class="rag-rows"><div class="rag-row rag-row--wide"><span>q019 · 45 days<br><span class="rag-note">built-in Faithfulness</span></span><div class="rag-meter rag-meter--wide"><div class="rag-bar"><i class="judge" style="width:1.5%"></i></div><span class="rag-val">0.00</span></div></div><div class="rag-row rag-row--wide"><span>q019 · 45 days<br><span class="rag-note">G-Eval Faithfulness</span></span><div class="rag-meter rag-meter--wide"><div class="rag-bar"><i class="gen" style="width:10.0%"></i></div><span class="rag-val">0.10</span></div></div><div class="rag-row rag-row--wide"><span>q022 · sessionAffinity<br><span class="rag-note">built-in Faithfulness</span></span><div class="rag-meter rag-meter--wide"><div class="rag-bar"><i class="judge" style="width:100.0%"></i></div><span class="rag-val">1.00</span></div></div><div class="rag-row rag-row--wide"><span>q022 · sessionAffinity<br><span class="rag-note">G-Eval Faithfulness</span></span><div class="rag-meter rag-meter--wide"><div class="rag-bar"><i class="gen" style="width:40.0%"></i></div><span class="rag-val">0.40</span></div></div></div>
+<p class="rag-note">Two lies planted in correct answers. The built-in metric catches the one that <b>contradicts</b> the context (30 vs 45 days) but not the made-up option: nothing contradicts it, so it counts as "ambiguous" and passes by default. G-Eval catches both.</p>
+</div>
+</div>
+
+**Rules I keep.**
+
+- Answer Relevancy is only useful next to a correctness metric.
+- Before blaming the retriever, check which **chunk** arrived, not only which document.
+- A judge is calibrated against my own labels and by reading its reasons. With 10 cases it is a rehearsal, not a validation.
+- For hallucinations, the built-in Faithfulness needs `penalize_ambiguous_claims=True` or a custom G-Eval.
+- The golden set can be wrong too: q002 and q083 were missing relevant documents.
+
 ## What to change when one drops
 
 <div class="rag-diag">
@@ -525,6 +560,7 @@ No single metric tells the whole story. The useful pairs are:
 
 ## Sources
 
+- "What the P1 exercises taught me": exercises 1 to 6 of the DeepEval course, run between 30-11 and 05-12-2026 (code in `ai-engineering-lab`, folder `projects/p1-rag-evals-lab/exercises`).
 - DeepEval formulas checked against the `deepeval` 4.3.6 source code (PyPI, 2026-11-29): each metric's `_calculate_score` method and G-Eval's `calculate_weighted_summed_score`. Default pass threshold: 0.5.
 - MRR, nDCG, Precision@k and Recall@k: standard information retrieval definitions, with binary gain in nDCG.
 - “My P1 numbers”: my runs of 2026-11-23 and 2026-11-27. The “One question, every metric” case is illustrative.

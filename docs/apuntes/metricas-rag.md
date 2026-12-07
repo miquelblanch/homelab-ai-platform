@@ -511,6 +511,41 @@ Ninguna métrica sola cuenta la historia completa. Las parejas útiles son:
 - **Recall@k + Precision@k**: cuánto de lo necesario llega frente a cuánto ruido viene con ello. Al subir k, la primera sube y la segunda baja.
 - **Faithfulness + Answer Relevancy**: si la respuesta es fiel al contexto y si responde a lo preguntado. En el caso de Traefik, AR 0,80 con Faithfulness 0,60 (modo estricto) dice: está en tema, pero mete cosas que el contexto no respalda.
 
+## Lo que me enseñaron los ejercicios de P1
+
+Los apuntes dicen qué mide cada métrica. Los ejercicios del curso de DeepEval sobre mi propio corpus (diciembre de 2026, juez `gpt-6-luna`) enseñaron dónde falla cada una. Cuatro lecciones:
+
+<div class="rag-grid">
+<div class="rag-panel">
+<h4>1 · Relevante no es correcto</h4>
+<div class="rag-rows"><div class="rag-row rag-row--wide"><span>A · completa<br><span class="rag-note">Answer Relevancy</span></span><div class="rag-meter rag-meter--wide"><div class="rag-bar"><i class="judge" style="width:100.0%"></i></div><span class="rag-val">1,00</span></div></div><div class="rag-row rag-row--wide"><span>A · completa<br><span class="rag-note">G-Eval Correctness</span></span><div class="rag-meter rag-meter--wide"><div class="rag-bar"><i class="gen" style="width:100.0%"></i></div><span class="rag-val">1,00</span></div></div><div class="rag-row rag-row--wide"><span>B · sin deprecación<br><span class="rag-note">Answer Relevancy</span></span><div class="rag-meter rag-meter--wide"><div class="rag-bar"><i class="judge" style="width:100.0%"></i></div><span class="rag-val">1,00</span></div></div><div class="rag-row rag-row--wide"><span>B · sin deprecación<br><span class="rag-note">G-Eval Correctness</span></span><div class="rag-meter rag-meter--wide"><div class="rag-bar"><i class="gen" style="width:60.0%"></i></div><span class="rag-val">0,60</span></div></div><div class="rag-row rag-row--wide"><span>C · fuera de tema<br><span class="rag-note">Answer Relevancy</span></span><div class="rag-meter rag-meter--wide"><div class="rag-bar"><i class="judge" style="width:100.0%"></i></div><span class="rag-val">1,00</span></div></div><div class="rag-row rag-row--wide"><span>C · fuera de tema<br><span class="rag-note">G-Eval Correctness</span></span><div class="rag-meter rag-meter--wide"><div class="rag-bar"><i class="gen" style="width:10.0%"></i></div><span class="rag-val">0,10</span></div></div></div>
+<p class="rag-note">Pregunta q001, mismo juez. Answer Relevancy da 1,00 incluso a una respuesta que no contesta (y se inventa el motivo). G-Eval contra la respuesta ideal sí separa las tres. El fallo era la métrica, no el modelo.</p>
+</div>
+<div class="rag-panel">
+<h4>2 · El documento acierta, el chunk no</h4>
+<div class="rag-rows"><div class="rag-row rag-row--wide"><span>q027<br><span class="rag-note">chunk de RRF</span></span><div class="rag-meter rag-meter--wide"><div class="rag-bar"><i class="judge" style="width:1.5%"></i></div><span class="rag-val">0,00</span></div></div><div class="rag-row rag-row--wide"><span>q027<br><span class="rag-note">chunk con la evidencia</span></span><div class="rag-meter rag-meter--wide"><div class="rag-bar"><i class="ret" style="width:100.0%"></i></div><span class="rag-val">1,00</span></div></div><div class="rag-row rag-row--wide"><span>q032<br><span class="rag-note">chunk de RRF</span></span><div class="rag-meter rag-meter--wide"><div class="rag-bar"><i class="judge" style="width:1.5%"></i></div><span class="rag-val">0,00</span></div></div><div class="rag-row rag-row--wide"><span>q032<br><span class="rag-note">chunk con la evidencia</span></span><div class="rag-meter rag-meter--wide"><div class="rag-bar"><i class="ret" style="width:100.0%"></i></div><span class="rag-val">1,00</span></div></div><div class="rag-row rag-row--wide"><span>q083<br><span class="rag-note">chunk de RRF</span></span><div class="rag-meter rag-meter--wide"><div class="rag-bar"><i class="judge" style="width:1.5%"></i></div><span class="rag-val">0,00</span></div></div><div class="rag-row rag-row--wide"><span>q083<br><span class="rag-note">chunk con la evidencia</span></span><div class="rag-meter rag-meter--wide"><div class="rag-bar"><i class="ret" style="width:100.0%"></i></div><span class="rag-val">1,00</span></div></div></div>
+<p class="rag-note">Contextual Recall. En 3 de 6 preguntas el documento correcto ya estaba en el top 5, pero con el chunk equivocado (en q083, la introducción). Cambiando solo el chunk, las 6 llegan a 1,00. MRR no lo ve: q083 tiene MRR 1.</p>
+</div>
+<div class="rag-panel">
+<h4>3 · El juez razona bien pero puntúa igual</h4>
+<div class="rag-rows"><div class="rag-row rag-row--wide"><span>q001<br><span class="rag-note">mi etiqueta: mal</span></span><div class="rag-meter rag-meter--wide"><div class="rag-bar"><i class="judge" style="width:80.0%"></i></div><span class="rag-val">0,80</span></div></div><div class="rag-row rag-row--wide"><span>q002<br><span class="rag-note">mi etiqueta: mal</span></span><div class="rag-meter rag-meter--wide"><div class="rag-bar"><i class="judge" style="width:80.0%"></i></div><span class="rag-val">0,80</span></div></div><div class="rag-row rag-row--wide"><span>q004<br><span class="rag-note">mi etiqueta: bien</span></span><div class="rag-meter rag-meter--wide"><div class="rag-bar"><i class="gen" style="width:80.0%"></i></div><span class="rag-val">0,80</span></div></div><div class="rag-row rag-row--wide"><span>q003<br><span class="rag-note">mi etiqueta: mal</span></span><div class="rag-meter rag-meter--wide"><div class="rag-bar"><i class="judge" style="width:1.5%"></i></div><span class="rag-val">0,00</span></div></div></div>
+<p class="rag-note">G-Eval Correctness frente a mis 10 etiquetas: 8/10 de acuerdo. Sus motivos sí ven lo que falta en q001 y q002, pero les da el mismo 0,80 que a q004, que está bien. Ningún umbral separa los tres. Calibrar = mirar motivos y escala, no solo contar aciertos.</p>
+</div>
+<div class="rag-panel">
+<h4>4 · Faithfulness no ve lo inventado</h4>
+<div class="rag-rows"><div class="rag-row rag-row--wide"><span>q019 · 45 días<br><span class="rag-note">Faithfulness integrada</span></span><div class="rag-meter rag-meter--wide"><div class="rag-bar"><i class="judge" style="width:1.5%"></i></div><span class="rag-val">0,00</span></div></div><div class="rag-row rag-row--wide"><span>q019 · 45 días<br><span class="rag-note">G-Eval Faithfulness</span></span><div class="rag-meter rag-meter--wide"><div class="rag-bar"><i class="gen" style="width:10.0%"></i></div><span class="rag-val">0,10</span></div></div><div class="rag-row rag-row--wide"><span>q022 · sessionAffinity<br><span class="rag-note">Faithfulness integrada</span></span><div class="rag-meter rag-meter--wide"><div class="rag-bar"><i class="judge" style="width:100.0%"></i></div><span class="rag-val">1,00</span></div></div><div class="rag-row rag-row--wide"><span>q022 · sessionAffinity<br><span class="rag-note">G-Eval Faithfulness</span></span><div class="rag-meter rag-meter--wide"><div class="rag-bar"><i class="gen" style="width:40.0%"></i></div><span class="rag-val">0,40</span></div></div></div>
+<p class="rag-note">Dos mentiras plantadas en respuestas correctas. La métrica integrada caza la que <b>contradice</b> el contexto (30 frente a 45 días) pero no la opción inventada: como nada la contradice, cuenta como «dudosa» y por defecto pasa. G-Eval caza las dos.</p>
+</div>
+</div>
+
+**Reglas que me quedo.**
+
+- Answer Relevancy solo sirve junto a una métrica de corrección.
+- Antes de culpar al retriever, mirar qué **chunk** llegó, no solo qué documento.
+- Un juez se calibra contra etiquetas propias y leyendo sus motivos. Con 10 casos es un ensayo, no una validación.
+- Para alucinaciones, la Faithfulness integrada necesita `penalize_ambiguous_claims=True` o un G-Eval propio.
+- El golden set también se equivoca: a q002 y q083 les faltaban documentos relevantes.
+
 ## Qué tocar cuando una baja
 
 <div class="rag-diag">
@@ -525,6 +560,7 @@ Ninguna métrica sola cuenta la historia completa. Las parejas útiles son:
 
 ## Fuentes
 
+- «Lo que me enseñaron los ejercicios de P1»: ejercicios 1 a 6 del curso de DeepEval, ejecutados entre el 30-11 y el 05-12-2026 (código en `ai-engineering-lab`, carpeta `projects/p1-rag-evals-lab/exercises`).
 - Fórmulas de DeepEval comprobadas en el código fuente de `deepeval` 4.3.6 (PyPI, 29-11-2026): el método `_calculate_score` de cada métrica y `calculate_weighted_summed_score` de G-Eval. Umbral de aprobado por defecto: 0,5.
 - MRR, nDCG, Precision@k y Recall@k: definiciones estándar de recuperación de información, con ganancia binaria en nDCG.
 - Números de «Mis números de P1»: mis ejecuciones del 23 y el 27-11-2026. El caso de «Una pregunta, todas las métricas» es ilustrativo.
