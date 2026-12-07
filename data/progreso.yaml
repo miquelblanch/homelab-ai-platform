@@ -18,7 +18,7 @@
 #   evidencia   list of {es, en, url?}: what backs the current level
 #   cuatro      {es, en}: what "level 4" means for this skill
 
-actualizado: 2026-11-21
+actualizado: 2026-12-07
 fin: 2028-03
 
 competencias:
@@ -26,12 +26,16 @@ competencias:
     es: Evals de RAG y de LLM
     en: RAG and LLM evals
     corto: {es: Evals LLM, en: LLM evals}
-    nivel: 1
+    nivel: 2
     objetivo: 4
     hitos: {2027-02: 3, 2027-06: 4}
     evidencia:
-      - es: Tests deterministas de las integraciones con LLM, sin evaluación de calidad.
-        en: Deterministic tests of the LLM integrations, no quality evaluation.
+      - es: "P1: golden set de 100 preguntas y harness de recuperación (BM25, denso, RRF y re-ranker con LLM) medido con MRR y nDCG@10."
+        en: "P1: 100-question golden set and a retrieval harness (BM25, dense, RRF and an LLM re-ranker) measured with MRR and nDCG@10."
+        url: https://github.com/miquelblanch/ai-engineering-lab/tree/main/projects/p1-rag-evals-lab
+      - es: "P1: ejercicios con DeepEval: juez G-Eval calibrado contra 10 etiquetas propias (8/10) y prueba de faithfulness con mentiras plantadas."
+        en: "P1: DeepEval exercises: a G-Eval judge calibrated against 10 of my own labels (8/10) and a faithfulness test with planted lies."
+        url: https://github.com/miquelblanch/ai-engineering-lab/tree/main/projects/p1-rag-evals-lab/exercises
     cuatro:
       es: Harness propio con golden set, LLM-as-judge calibrado contra etiquetas humanas y evals en CI que bloquean regresiones.
       en: Own harness with a golden set, an LLM-as-judge calibrated against human labels, and CI evals that block regressions.
