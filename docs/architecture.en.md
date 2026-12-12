@@ -75,7 +75,7 @@ flowchart TB
         end
 
         APPS[51 containers · Immich, Jellyfin, Home Assistant, ...]
-        RELAY[26 socat relays to the physical LAN]
+        RELAY[30 socat relays to the physical LAN]
     end
 
     subgraph ext["Another machine"]
@@ -316,7 +316,7 @@ Without solving this, the home automation platform controls absolutely nothing.
 
 ### The solution
 
-**26 `socat` relays** running **natively on the host**, outside Docker. Each one listens on a host port and forwards all traffic to the address and port of a specific LAN device.
+**30 `socat` relays** running **natively on the host**, outside Docker. Each one listens on a host port and forwards all traffic to the address and port of a specific LAN device.
 
 The container is configured to talk to the host on that port. The host talks to the device. To the container it is transparent: it thinks it is talking to the device.
 
@@ -336,7 +336,7 @@ When a relay dies, Home Assistant gets no useful error. It simply stops receivin
 
 The right diagnosis (checking whether the relay process is still alive on the host) isn't where anyone looks first.
 
-When there were nine, auditing their coverage produced one of this project's findings: several weren't monitored at all, and the line in the daily report that claimed to report on them was counting other things. Today a checker walks all 26 every few minutes (that the process is alive and that the port answers) and any failure reaches the alarm panel. It is covered in [Reliability](case-studies/reliability.md).
+When there were nine, auditing their coverage produced one of this project's findings: several weren't monitored at all, and the line in the daily report that claimed to report on them was counting other things. Today a checker walks all 30 every few minutes (that the process is alive and that the port answers) and any failure reaches the alarm panel. It is covered in [Reliability](case-studies/reliability.md).
 
 ---
 
