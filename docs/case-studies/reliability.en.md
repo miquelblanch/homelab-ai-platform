@@ -505,7 +505,7 @@ What was left open that afternoon, and where it stands today:
 | Open then | Today |
 | --- | --- |
 | The root cause of the container that took 59% of the recoveries | Still unknown. It hasn't happened again, and if it does, the evidence is frozen at the moment so it can be investigated later |
-| Four relays with no coverage of any kind | All 26 current relays are checked every few minutes, and any failure reaches the alarm panel |
+| Four relays with no coverage of any kind | All 30 current relays are checked every few minutes, and any failure reaches the alarm panel |
 | Heartbeats covered one task out of nine | 36 tasks with heartbeats, all declared in the manifest; a stale heartbeat is an alarm |
 | No consistency check on the metrics themselves | There's a consistency checker and a coverage inventory (below) |
 
