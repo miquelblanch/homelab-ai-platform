@@ -545,6 +545,42 @@ Los apuntes dicen qué mide cada métrica. Los ejercicios del curso de DeepEval 
 - Un juez se calibra contra etiquetas propias y leyendo sus motivos. Con 10 casos es un ensayo, no una validación.
 - Para alucinaciones, la Faithfulness integrada necesita `penalize_ambiguous_claims=True` o un G-Eval propio.
 - El golden set también se equivoca: a q002 y q083 les faltaban documentos relevantes.
+- Ante una respuesta mala: primero el documento, luego el chunk, luego la generación.
+- Un cambio diseñado con unas preguntas se confirma con otras que no se usaron.
+- Las preguntas sintéticas sirven para las identifier; las semantic las escribo yo.
+
+## Lo que añadieron los ejercicios 7 y 8
+
+El ejercicio 7 pasó de 20 a 100 preguntas del golden set y probó 3 chunks por documento; el 8 comparó preguntas sintéticas con las mías (24-12-2026, mismo juez). Cuatro esquemas más:
+
+<h4>5 · Dónde falla un RAG: tres preguntas en orden</h4>
+
+<div class="rag-diag">
+<div class="rag-drow rag-drow--head"><span>Pregunta</span><span>Si la respuesta es no</span><span>Ejemplo en P1</span></div>
+<div class="rag-drow"><span class="ret">¿Está el documento en el top 5?</span><span>Falla la búsqueda: híbrida, re-ranker, más profundidad</span><span>q068: el documento no está ni en el top 20</span></div>
+<div class="rag-drow"><span class="ret">¿Está el chunk con la respuesta?</span><span>Falla la selección de chunks: más chunks por documento, otro troceado</span><span>q083 con 1 chunk: llega la introducción del documento correcto</span></div>
+<div class="rag-drow"><span class="gen">Está todo y aun así responde mal</span><span>Falla la generación: prompt, modelo o juez</span><span>q027: el contexto menciona la redirección y responde «I don't know»</span></div>
+</div>
+
+<p class="rag-note">Contextual Recall y Faithfulness separan los dos últimos casos; MRR solo ve el primero. Sigue el orden: arreglar la generación no sirve si el dato no llega.</p>
+
+<div class="rag-grid">
+<div class="rag-panel">
+<h4>6 · De 1 a 3 chunks por documento</h4>
+<div class="rag-rows"><div class="rag-row rag-row--wide"><span>Home Assistant<br><span class="rag-note">1 chunk</span></span><div class="rag-meter rag-meter--wide"><div class="rag-bar"><i class="muted" style="width:80.0%"></i></div><span class="rag-val">0,80</span></div></div><div class="rag-row rag-row--wide"><span>Home Assistant<br><span class="rag-note">3 chunks</span></span><div class="rag-meter rag-meter--wide"><div class="rag-bar"><i class="ret" style="width:98.0%"></i></div><span class="rag-val">0,98</span></div></div><div class="rag-row rag-row--wide"><span>Immich<br><span class="rag-note">1 chunk</span></span><div class="rag-meter rag-meter--wide"><div class="rag-bar"><i class="muted" style="width:73.0%"></i></div><span class="rag-val">0,73</span></div></div><div class="rag-row rag-row--wide"><span>Immich<br><span class="rag-note">3 chunks</span></span><div class="rag-meter rag-meter--wide"><div class="rag-bar"><i class="ret" style="width:86.0%"></i></div><span class="rag-val">0,86</span></div></div><div class="rag-row rag-row--wide"><span>Traefik<br><span class="rag-note">1 chunk</span></span><div class="rag-meter rag-meter--wide"><div class="rag-bar"><i class="muted" style="width:87.0%"></i></div><span class="rag-val">0,87</span></div></div><div class="rag-row rag-row--wide"><span>Traefik<br><span class="rag-note">3 chunks</span></span><div class="rag-meter rag-meter--wide"><div class="rag-bar"><i class="ret" style="width:93.0%"></i></div><span class="rag-val">0,93</span></div></div><div class="rag-row rag-row--wide"><span>Las 80<br><span class="rag-note">1 chunk</span></span><div class="rag-meter rag-meter--wide"><div class="rag-bar"><i class="muted" style="width:78.0%"></i></div><span class="rag-val">0,78</span></div></div><div class="rag-row rag-row--wide"><span>Las 80<br><span class="rag-note">3 chunks</span></span><div class="rag-meter rag-meter--wide"><div class="rag-bar"><i class="ret" style="width:93.0%"></i></div><span class="rag-val">0,93</span></div></div></div>
+<p class="rag-note">Contextual Recall en las 80 preguntas no usadas al diseñar el cambio. Es la solución al panel 2: aprobadas de 63 a 74, sube en los tres corpus y ninguna pasa de aprobar a suspender. Coste: el doble de tokens por respuesta. Ahora es el valor por defecto de P1.</p>
+</div>
+<div class="rag-panel">
+<h4>7 · Validar con preguntas no usadas</h4>
+<div class="rag-rows"><div class="rag-row rag-row--wide"><span>20 de diseño<br><span class="rag-note">identifier · 1 chunk</span></span><div class="rag-meter rag-meter--wide"><div class="rag-bar"><i class="judge" style="width:80.0%"></i></div><span class="rag-val">0,80</span></div></div><div class="rag-row rag-row--wide"><span>20 de diseño<br><span class="rag-note">semantic · 1 chunk</span></span><div class="rag-meter rag-meter--wide"><div class="rag-bar"><i class="judge" style="width:55.0%"></i></div><span class="rag-val">0,55</span></div></div><div class="rag-row rag-row--wide"><span>80 no usadas<br><span class="rag-note">identifier · 1 chunk</span></span><div class="rag-meter rag-meter--wide"><div class="rag-bar"><i class="ret" style="width:78.0%"></i></div><span class="rag-val">0,78</span></div></div><div class="rag-row rag-row--wide"><span>80 no usadas<br><span class="rag-note">semantic · 1 chunk</span></span><div class="rag-meter rag-meter--wide"><div class="rag-bar"><i class="ret" style="width:79.0%"></i></div><span class="rag-val">0,79</span></div></div><div class="rag-row rag-row--wide"><span>80 no usadas<br><span class="rag-note">identifier · 3 chunks</span></span><div class="rag-meter rag-meter--wide"><div class="rag-bar"><i class="gen" style="width:96.0%"></i></div><span class="rag-val">0,96</span></div></div><div class="rag-row rag-row--wide"><span>80 no usadas<br><span class="rag-note">semantic · 3 chunks</span></span><div class="rag-meter rag-meter--wide"><div class="rag-bar"><i class="gen" style="width:89.0%"></i></div><span class="rag-val">0,89</span></div></div></div>
+<p class="rag-note">Contextual Recall por tipo. Con 20 preguntas las semantic parecían mucho peores; en las 80 con 1 chunk la diferencia desaparece (0,78 y 0,79). Con 3 chunks vuelve una pequeña (0,96 y 0,89). Con 20 casos importa más cuáles eliges que el tipo.</p>
+</div>
+<div class="rag-panel">
+<h4>8 · Qué preguntas sabe escribir un LLM</h4>
+<div class="rag-rows"><div class="rag-row rag-row--wide"><span>keep<br><span class="rag-note">útil y correcta</span></span><div class="rag-meter rag-meter--wide"><div class="rag-bar"><i class="gen" style="width:40.0%"></i></div><span class="rag-val">4/10</span></div></div><div class="rag-row rag-row--wide"><span>duplicate<br><span class="rag-note">ya la tenía</span></span><div class="rag-meter rag-meter--wide"><div class="rag-bar"><i class="muted" style="width:20.0%"></i></div><span class="rag-val">2/10</span></div></div><div class="rag-row rag-row--wide"><span>discard<br><span class="rag-note">vaga o errónea</span></span><div class="rag-meter rag-meter--wide"><div class="rag-bar"><i class="judge" style="width:40.0%"></i></div><span class="rag-val">4/10</span></div></div><div class="rag-row rag-row--wide"><span>keep · texto ya cubierto<br><span class="rag-note">3 de 6</span></span><div class="rag-meter rag-meter--wide"><div class="rag-bar"><i class="ret" style="width:50.0%"></i></div><span class="rag-val">3/6</span></div></div><div class="rag-row rag-row--wide"><span>keep · texto sin preguntas<br><span class="rag-note">1 de 4</span></span><div class="rag-meter rag-meter--wide"><div class="rag-bar"><i class="ret" style="width:25.0%"></i></div><span class="rag-val">1/4</span></div></div></div>
+<p class="rag-note">10 preguntas sintéticas de 3 documentos de Traefik, un solo modelo: orienta, no demuestra. Escribe bien las de dato concreto (identifier). Ninguna suena a un usuario que cuenta su problema, como q021 o q033, y juntar dos preguntas en una es habitual. Para el vault: uso mixto, con modelo local.</p>
+</div>
+</div>
 
 ## Qué tocar cuando una baja
 
@@ -560,6 +596,7 @@ Los apuntes dicen qué mide cada métrica. Los ejercicios del curso de DeepEval 
 
 ## Fuentes
 
+- «Lo que añadieron los ejercicios 7 y 8»: ejercicios 7 y 8, ejecutados el 24-12-2026 (`ex07_dataset.py --set holdout` y `ex08_synthetic.py`). Los ejemplos del panel 5 salen de los ejercicios 4 y 7 y del re-ranker (q068).
 - «Lo que me enseñaron los ejercicios de P1»: ejercicios 1 a 6 del curso de DeepEval, ejecutados entre el 30-11 y el 05-12-2026 (código en `ai-engineering-lab`, carpeta `projects/p1-rag-evals-lab/exercises`).
 - Fórmulas de DeepEval comprobadas en el código fuente de `deepeval` 4.3.6 (PyPI, 29-11-2026): el método `_calculate_score` de cada métrica y `calculate_weighted_summed_score` de G-Eval. Umbral de aprobado por defecto: 0,5.
 - MRR, nDCG, Precision@k y Recall@k: definiciones estándar de recuperación de información, con ganancia binaria en nDCG.

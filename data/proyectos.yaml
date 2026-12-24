@@ -41,7 +41,7 @@ proyectos:
     plan_fin: 2027-02-28
     inicio: 2026-11-22
     horas_plan: 55
-    horas: 18
+    horas: 21
     resultado:
       es: "Case study: ¿ayuda de verdad la búsqueda híbrida?"
       en: "Case study: does hybrid retrieval actually help?"
