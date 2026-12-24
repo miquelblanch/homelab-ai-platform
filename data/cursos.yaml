@@ -25,11 +25,12 @@
   avance: 55
   plan: P2
 
+# Was 67 % until Udemy recalculated it over the extended course (seen 2026-12-24).
 - titulo: "MCP Crash Course"
   autor: Eden Marco
   plataforma: Udemy
   tema: mcp
-  avance: 67
+  avance: 32
   plan: P2
 
 - titulo: "AI Engineer Core Track: LLM Engineering, RAG, QLoRA, Agents"
@@ -210,6 +211,13 @@
   tema: agentes
   avance: 0
   plan: P7
+
+# Bought 2026-12-24; the roadmap places it in June 2027.
+- titulo: "AI FDE: The Forward Deployed Engineer & Agentic AI Architect"
+  autor: Ed Donner
+  plataforma: Udemy
+  tema: agentes
+  avance: 0
 
 # Planned in the roadmap (bought when their project starts).
 - titulo: "Ollama & Local LLMs: Fine-Tune, Deploy, Build Python AI Apps"
