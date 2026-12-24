@@ -25,7 +25,8 @@
   avance: 55
   plan: P2
 
-# Was 67 % until Udemy recalculated it over the extended course (seen 2026-12-24).
+# Was 67 % until December 2026; Udemy shows 32 % on 2026-12-24 (probably because the
+# course content was updated on 2026-12-22).
 - titulo: "MCP Crash Course"
   autor: Eden Marco
   plataforma: Udemy
