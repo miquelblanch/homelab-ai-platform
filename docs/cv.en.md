@@ -33,7 +33,7 @@ Telecommunications and electronics engineer with two careers: **17 years in infr
 
 ## Personal projects
 
-**[Homelab AI Platform](homelab.md)**: a self-hosted AI platform on a Mac Mini M4 Pro, with 51 containers, a Telegram agent, a hybrid RAG (pgvector + BM25 + RRF) and verified self-healing. Built with Spec-Driven Development. Showcase at [lab.cleverhans.es](https://lab.cleverhans.es).
+**[Homelab AI Platform](homelab.md)**: a self-hosted AI platform on a Mac Mini M4 Pro, with 50 containers, a Telegram agent, a hybrid RAG (pgvector + BM25 + RRF) and verified self-healing. Built with Spec-Driven Development. Showcase at [lab.cleverhans.es](https://lab.cleverhans.es).
 
 ## Education
 

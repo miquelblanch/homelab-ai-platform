@@ -33,7 +33,7 @@ Ingeniero de telecomunicaciones y electrónica con dos etapas: **17 años en inf
 
 ## Proyectos propios
 
-**[Homelab AI Platform](homelab.md)**: plataforma de IA autoalojada en un Mac Mini M4 Pro, con 51 contenedores, un agente por Telegram, un RAG híbrido (pgvector + BM25 + RRF) y autorreparación verificada. Se desarrolla con Spec-Driven Development. Escaparate en [lab.cleverhans.es](https://lab.cleverhans.es).
+**[Homelab AI Platform](homelab.md)**: plataforma de IA autoalojada en un Mac Mini M4 Pro, con 50 contenedores, un agente por Telegram, un RAG híbrido (pgvector + BM25 + RRF) y autorreparación verificada. Se desarrolla con Spec-Driven Development. Escaparate en [lab.cleverhans.es](https://lab.cleverhans.es).
 
 ## Formación
 
