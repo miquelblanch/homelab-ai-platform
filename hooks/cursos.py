@@ -1,4 +1,4 @@
-"""MkDocs hook: builds the courses page from data/cursos.yaml.
+"""MkDocs hook: builds the competency map page from data/cursos.yaml.
 
 Why a hook and not a plugin: hooks are a built-in MkDocs feature (a plain
 Python file listed under `hooks:` in mkdocs.yml), so there is no extra
@@ -63,8 +63,6 @@ TEXT = {
         "proyecto": "Proyecto",
         "resumen": "{t} terminados · {c} en curso · {p} previstos.",
         "vacio": "Ninguno por ahora.",
-        "mapa": "Mapa de Competencias",
-        "mapa_intro": "Qué he estudiado y qué he hecho en cada tema. El nivel de cada competencia de AI Engineering está en [Progreso](progreso.md).",
         "competencia": "Competencia",
         "formacion": "Formación",
         "practica": "Práctica",
@@ -86,8 +84,6 @@ TEXT = {
         "proyecto": "Project",
         "resumen": "{t} completed · {c} in progress · {p} planned.",
         "vacio": "None yet.",
-        "mapa": "Competency Map",
-        "mapa_intro": "What I have studied and what I have done in each area. The level of each AI Engineering competency is on the [Progress](progreso.md) page.",
         "competencia": "Competency",
         "formacion": "Training",
         "practica": "Hands-on experience",
@@ -181,21 +177,21 @@ def render(cursos: list[dict], lang: str) -> str:
 
     out = [t["resumen"].format(t=len(terminados), c=len(en_curso), p=len(previstos)), ""]
 
-    out += [f"## {t['en_curso']}", ""]
+    out += [f"### {t['en_curso']}", ""]
     if en_curso:
         out += [f"| {t['curso']} | {t['tema']} | {t['avance']} | {t['proyecto']} |", "| --- | --- | --- | --- |"]
         out += [f"| {_title(c)} | {tema(c)} | {_bar(c['avance'])} | {c.get('plan', '')} |" for c in en_curso]
     else:
         out.append(t["vacio"])
 
-    out += ["", f"## {t['previstos']}", ""]
+    out += ["", f"### {t['previstos']}", ""]
     if previstos:
         out += [f"| {t['curso']} | {t['tema']} | {t['proyecto']} |", "| --- | --- | --- |"]
         out += [f"| {_title(c)} | {tema(c)} | {c.get('plan', '')} |" for c in previstos]
     else:
         out.append(t["vacio"])
 
-    out += ["", f"## {t['terminados']}", ""]
+    out += ["", f"### {t['terminados']}", ""]
     if terminados:
         out += [
             f"| {t['curso']} | {t['tema']} | {t['fin']} | {t['certificado']} |",
@@ -245,7 +241,6 @@ def render_competencies(competencies: list[dict], lang: str) -> str:
     t = TEXT.get(lang, TEXT["es"])
     lang = "en" if lang == "en" else "es"
     out = [
-        f"## {t['mapa']}", "", t["mapa_intro"], "",
         '<div class="competency-map" markdown>', "",
         f"| {t['competencia']} | {t['formacion']} | {t['practica']} |",
         "| --- | --- | --- |",

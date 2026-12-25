@@ -1,4 +1,5 @@
-# Competency map shown at the top of the "Cursos / Courses" page.
+# Competency map shown at the top of the "Mapa de Competencias /
+# Competency Map" page (docs/cursos.md).
 #
 # One row per competency: what backs it in training and in hands-on work. Only what
 # has really been done goes in `practica`; an empty one is shown as "–".
@@ -135,18 +136,22 @@
   cursos:
     - {titulo: "The Ultimate MySQL Bootcamp", corto: MySQL}
     - {titulo: "The Ultimate Pandas Bootcamp: Advanced Python Data Analysis", corto: Pandas}
-    - {titulo: "Power BI Desktop", corto: Power BI}
     - {titulo: "Análisis de Redes Organizacionales para Impacto Estratégico", corto: Redes organizacionales}
   practica:
-    es: PostgreSQL y SQLite en el homelab; Power BI y analítica de RR. HH. en el trabajo
-    en: PostgreSQL and SQLite in the homelab; Power BI and HR analytics at work
+    es: PostgreSQL y SQLite en el homelab
+    en: PostgreSQL and SQLite in the homelab
 
 - es: Power Platform
   en: Power Platform
   cursos:
+    - {titulo: "Power BI Desktop", corto: Power BI}
     - {titulo: "Mastering Microsoft Power Apps 2026: From Zero to Hero", corto: Power Apps}
     - {titulo: "Mastering Microsoft Power Automate 2026: From Zero to Hero", corto: Power Automate}
     - {titulo: "Build Solutions with Power Apps, Power Automate & SharePoint", corto: Power Apps + SharePoint}
+  practica:
+    es: Power BI y analítica de RR. HH. en el trabajo
+    en: Power BI and HR analytics at work
+    url: cv.md
 
 - es: Git y CI
   en: Git and CI

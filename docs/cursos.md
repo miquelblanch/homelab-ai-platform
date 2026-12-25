@@ -1,14 +1,18 @@
 ---
-title: Cursos
+title: Mapa de Competencias
 hide:
   - navigation
 ---
 
-# Cursos
+# Mapa de Competencias
 
-Lo que he estudiado y lo que estoy estudiando. Cada curso nuevo va ligado a un proyecto del roadmap y a un entregable: puedo comprarlo antes, pero no lo empiezo hasta cerrar el bloque anterior.
+Qué he estudiado y qué he hecho en cada tema. El nivel de cada competencia de AI Engineering está en [Progreso](progreso.md).
 
 <!-- competencias -->
+
+## Cursos
+
+Cada curso nuevo va ligado a un proyecto del roadmap y a un entregable: puedo comprarlo antes, pero no lo empiezo hasta cerrar el bloque anterior.
 
 <!-- cursos -->
 
