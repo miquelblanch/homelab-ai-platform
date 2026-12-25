@@ -25,12 +25,20 @@
   avance: 55
   plan: P2
 
-# 67 % until December 2026; the course then got new content and Udemy shows 32 %.
+# Archived in Udemy: P2 uses the MCP course by Santiago Hernández instead.
 - titulo: "MCP Crash Course"
   autor: Eden Marco
   plataforma: Udemy
   tema: mcp
   avance: 32
+  plan: P2
+  mostrar: false
+
+- titulo: "Curso de MCP: Conecta LLMs y Agentes de IA con Apps Externas"
+  autor: Santiago Hernández
+  plataforma: Udemy
+  tema: mcp
+  avance: 0
   plan: P2
 
 - titulo: "AI Engineer Core Track: LLM Engineering, RAG, QLoRA, Agents"
@@ -49,9 +57,24 @@
   plan: P1
 
 - titulo: "Spec Driven Development (SDD) y Agentes IA"
+  autor: Santiago Hernández
   plataforma: Udemy
   tema: sdd
   avance: 65
+  plan: P3
+
+- titulo: "Curso Completo de Microsoft Copilot Studio"
+  autor: Ivan AlsiGo
+  plataforma: Udemy
+  tema: agentes
+  avance: 9
+
+- titulo: "Hermes Agent: Build a Self-Improving AI Agent"
+  autor: Arnold Oberleiter
+  plataforma: Udemy
+  tema: agentes
+  avance: 36
+  plan: P6
 
 - titulo: "Curso Completo de Claude AI: Cowork, Design, Projects, Excel"
   autor: Santiago Hernández
@@ -69,6 +92,7 @@
   plataforma: Udemy
   tema: python
   avance: 33
+  mostrar: false  # archived in Udemy
 
 - titulo: "Curso n8n. Agentes de IA Avanzados: MCP, WhatsApp, Voz"
   plataforma: Udemy
@@ -201,8 +225,8 @@
   fin: 2026-11
   mostrar: false
 
-# Bought, planned for P7 (after the hand-built harness of P6). Santiago Hernández
-# is the main one; of Eden Marco's, only what it does not cover.
+# Bought, for P7 (after the hand-built harness of P6). Santiago Hernández's covers
+# the phase; the two by Eden Marco were dropped because they overlap with it.
 - titulo: "Curso Completo: LangChain, LangGraph y Agentes IA con Python"
   autor: Santiago Hernández
   plataforma: Udemy
@@ -216,6 +240,7 @@
   tema: agentes
   avance: 0
   plan: P7
+  mostrar: false  # dropped 2026-12-25
 
 - titulo: "LangGraph- Develop LLM powered AI agents with LangGraph"
   autor: Eden Marco
@@ -223,13 +248,14 @@
   tema: agentes
   avance: 0
   plan: P7
+  mostrar: false  # dropped 2026-12-25
 
 # Bought 2026-12-24; the roadmap places it in June 2027.
 - titulo: "AI FDE: The Forward Deployed Engineer & Agentic AI Architect"
   autor: Ed Donner
   plataforma: Udemy
   tema: agentes
-  avance: 0
+  avance: 1
 
 # Planned in the roadmap (bought when their project starts).
 - titulo: "Ollama & Local LLMs: Fine-Tune, Deploy, Build Python AI Apps"
@@ -255,10 +281,3 @@
   avance: 0
   plan: P5
   comprado: false
-
-# Parked: kept for the record, not shown.
-- titulo: "Microsoft Copilot Studio"
-  plataforma: Udemy
-  tema: agentes
-  avance: 49
-  mostrar: false
