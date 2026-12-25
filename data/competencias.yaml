@@ -16,6 +16,7 @@
 - es: LLMs y prompting
   en: LLMs and prompting
   cursos:
+    - {titulo: "Curso Completo de IA Generativa: ChatGPT, Midjourney y más", corto: IA Generativa}
     - {titulo: "AI Engineer Core Track: LLM Engineering, RAG, QLoRA, Agents", corto: AI Engineer Core Track}
   practica:
     es: LLMs por API en el homelab, para diagnosticar averías y redactar informes
@@ -44,6 +45,7 @@
   cursos:
     - {titulo: "Curso n8n. Crea Agentes de IA Sin Programar", corto: "n8n: Agentes de IA"}
     - {titulo: "Curso n8n. Agentes de IA Avanzados: MCP, WhatsApp, Voz", corto: "n8n: Agentes avanzados"}
+    - {titulo: "Curso Completo de Claude AI: Cowork, Design, Projects, Excel", corto: Claude AI y Cowork}
     - {titulo: "AI Engineer Agentic Track: Agents & MCP", corto: AI Engineer Agentic Track}
     - {titulo: "Hermes Agent: Build a Self-Improving AI Agent", corto: Hermes Agent}
   practica:
