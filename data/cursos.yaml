@@ -80,13 +80,16 @@
   autor: Santiago Hernández
   plataforma: Udemy
   tema: agentes
-  avance: 62
+  avance: 100
+  fin: 2026-12
+  certificado: https://www.udemy.com/certificate/UC-b0e77255-7a23-4416-ab2c-926088e14b2a/
 
 - titulo: "Curso Completo de IA Generativa: ChatGPT, Midjourney y más"
   autor: Santiago Hernández
   plataforma: Udemy
   tema: llm
-  avance: 19
+  avance: 99  # only one quiz left, so Udemy has not issued the certificate yet
+  fin: 2026-12
 
 - titulo: "FastAPI - The Complete Course"
   plataforma: Udemy
