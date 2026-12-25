@@ -10,7 +10,7 @@ A Mac Mini M4 Pro with 64 GB of unified memory. No cluster, no second node to fa
 
 The practical consequence is that **availability doesn't come from redundancy but from recovery speed**. There is no way to survive this machine going down; the only thing that can be optimised is how long it takes to come back, and how much is lost on the way. That is why the effort goes into verified backups, automatic recovery and causing failures on purpose to measure that recovery, not into high availability.
 
-It also means anything I install competes for the same memory. The local embedding model, the 51 containers, PostgreSQL and an object detector for the cameras share the same 64 GB. For months a local 9B language model shared it too; it left the machine once it was clear it didn't pay off (told further down).
+It also means anything I install competes for the same memory. The local embedding model, the 50 containers, PostgreSQL and an object detector for the cameras share the same 64 GB. For months a local 9B language model shared it too; it left the machine once it was clear it didn't pay off (told further down).
 
 ### macOS
 
@@ -74,7 +74,7 @@ flowchart TB
             ESC[Shield · security]
         end
 
-        APPS[51 containers · Immich, Jellyfin, Home Assistant, ...]
+        APPS[50 containers · Immich, Jellyfin, Home Assistant, ...]
         RELAY[30 socat relays to the physical LAN]
     end
 
@@ -426,7 +426,7 @@ Four volumes with well-separated roles.
 
 **Data NVMe, 2 TB, in an external enclosure.** Everything in use:
 
-- The volumes of the 51 containers: databases, configuration and state of Immich, Jellyfin, Nextcloud, Vaultwarden, home automation and the rest
+- The volumes of the 50 containers: databases, configuration and state of Immich, Jellyfin, Nextcloud, Vaultwarden, home automation and the rest
 - The photo library and the audio library
 - The notes vault
 - The homelab project itself: scripts, documentation, state files and the metrics database

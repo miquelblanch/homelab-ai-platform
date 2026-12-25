@@ -1,6 +1,6 @@
 # Homelab AI Platform
 
-Self-hosted personal infrastructure on a single Mac Mini M4 Pro: **51 Docker containers** covering networking, home automation, media, productivity, photos and monitoring, plus a conversational agent on Telegram that operates them and a RAG that indexes my own documents. It serves my day-to-day life, but it is built and run with the practices I would apply to a production system: instrumented, tested, documented.
+Self-hosted personal infrastructure on a single Mac Mini M4 Pro: **50 Docker containers** covering networking, home automation, media, productivity, photos and monitoring, plus a conversational agent on Telegram that operates them and a RAG that indexes my own documents. It serves my day-to-day life, but it is built and run with the practices I would apply to a production system: instrumented, tested, documented.
 
 **📖 [Read the full case study →](https://miquel.cleverhans.es/)** (Spanish by default, [English version](https://miquel.cleverhans.es/en/))
 

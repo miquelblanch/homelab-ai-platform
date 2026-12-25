@@ -61,7 +61,7 @@ Embeddings are generated with Ollama on `bge-m3`, 1,024 dimensions, on the same 
 
 The costs of that decision are real, and it's worth stating them instead of hiding them:
 
-**It limits model choice** to what fits in memory alongside the 51 containers and PostgreSQL. In practice, that means models considerably smaller than commercial ones.
+**It limits model choice** to what fits in memory alongside the 50 containers and PostgreSQL. In practice, that means models considerably smaller than commercial ones.
 
 **It makes a full reindex an operation of hours**, not minutes. That shapes the whole ingestion design: if reprocessing everything were cheap, the incremental pipeline that takes up half of this page would be unnecessary.
 

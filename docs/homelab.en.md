@@ -2,7 +2,7 @@
 
 A self-hosted AI platform on a single Mac Mini M4 Pro. It serves my home, but it is built and run with the practices I would apply to a production system: instrumented, tested, documented and honest about what it does badly.
 
-**51 containers. An agent that nothing essential depends on. About 2,000 indexed pages. Zero cloud dependencies for what matters, and almost a hundred failures caused on purpose to check that it recovers.**
+**50 containers. An agent that nothing essential depends on. About 2,000 indexed pages. Zero cloud dependencies for what matters, and almost a hundred failures caused on purpose to check that it recovers.**
 
 ---
 
