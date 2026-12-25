@@ -4,6 +4,10 @@ Why a hook and not a plugin: hooks are a built-in MkDocs feature (a plain
 Python file listed under `hooks:` in mkdocs.yml), so there is no extra
 dependency to pin. The page keeps a `<!-- cursos -->` marker and this hook
 replaces it with tables at build time, in the language being built.
+
+The `<!-- competencias -->` marker works the same way: it becomes the competency
+map (competency, training, hands-on experience) from data/competencias.yaml, which
+points at the courses here so their progress is never written twice.
 """
 
 from __future__ import annotations
@@ -21,6 +25,8 @@ DATA = ROOT / "data" / "cursos.yaml"
 CERT_DIR = ROOT / "docs" / "certificados"
 CERT_CODE = re.compile(r"(UC-[0-9a-f-]+)")
 MARKER = "<!-- cursos -->"
+COMPETENCIES = ROOT / "data" / "competencias.yaml"
+COMPETENCIES_MARKER = "<!-- competencias -->"
 DONE = 98  # Udemy rarely reaches 100 %: >= 98 counts as completed.
 
 TEMAS = {
@@ -57,6 +63,13 @@ TEXT = {
         "proyecto": "Proyecto",
         "resumen": "{t} terminados · {c} en curso · {p} previstos.",
         "vacio": "Ninguno por ahora.",
+        "mapa": "Mapa de Competencias",
+        "mapa_intro": "Qué he estudiado y qué he hecho en cada tema. El nivel de cada competencia de AI Engineering está en [Progreso](progreso.md).",
+        "competencia": "Competencia",
+        "formacion": "Formación",
+        "practica": "Práctica",
+        "previsto": "previsto",
+        "previsto_en": "Prevista en {p}",
     },
     "en": {
         "en_curso": "In progress",
@@ -73,6 +86,13 @@ TEXT = {
         "proyecto": "Project",
         "resumen": "{t} completed · {c} in progress · {p} planned.",
         "vacio": "None yet.",
+        "mapa": "Competency Map",
+        "mapa_intro": "What I have studied and what I have done in each area. The level of each AI Engineering competency is on the [Progress](progreso.md) page.",
+        "competencia": "Competency",
+        "formacion": "Training",
+        "practica": "Hands-on experience",
+        "previsto": "planned",
+        "previsto_en": "Planned in {p}",
     },
 }
 
@@ -191,19 +211,76 @@ def render(cursos: list[dict], lang: str) -> str:
     return "\n".join(out) + "\n"
 
 
+def load_competencies(path: Path = COMPETENCIES) -> list[dict]:
+    """Competency map, with each course replaced by its entry in cursos.yaml."""
+    todos = {c["titulo"]: c for c in yaml.safe_load(DATA.read_text(encoding="utf-8"))}
+    visibles = {c["titulo"] for c in load()}
+    competencies = yaml.safe_load(path.read_text(encoding="utf-8")) or []
+    for s in competencies:
+        if not s.get("es") or not s.get("en"):
+            raise ValueError(f"competencias.yaml: missing es/en in {s}")
+        practica = s.get("practica")
+        if practica and not (practica.get("es") and practica.get("en")):
+            raise ValueError(f"competencias.yaml: practica needs es and en in {s['es']!r}")
+        for ref in s.get("cursos", []):
+            if ref["titulo"] not in todos:
+                raise ValueError(f"competencias.yaml: unknown course {ref['titulo']!r} in {s['es']!r}")
+        s["cursos"] = [
+            {**todos[ref["titulo"]], "corto": ref["corto"]}
+            for ref in s.get("cursos", [])
+            if ref["titulo"] in visibles
+        ]
+    return competencies
+
+
+def _training(c: dict, t: dict) -> str:
+    """Short course name plus its state: certificate link, % or planned."""
+    if c["avance"] >= DONE:
+        return "✓ " + (_cert(c, html.escape(c["corto"])) or html.escape(c["corto"]))
+    estado = f"{c['avance']}&nbsp;%" if c["avance"] else t["previsto"]
+    return f"{html.escape(c['corto'])} <small>({estado})</small>"
+
+
+def render_competencies(competencies: list[dict], lang: str) -> str:
+    t = TEXT.get(lang, TEXT["es"])
+    lang = "en" if lang == "en" else "es"
+    out = [
+        f"## {t['mapa']}", "", t["mapa_intro"], "",
+        '<div class="competency-map" markdown>', "",
+        f"| {t['competencia']} | {t['formacion']} | {t['practica']} |",
+        "| --- | --- | --- |",
+    ]
+    for s in competencies:
+        cursos = "<br>".join(_training(c, t) for c in s["cursos"]) or "–"
+        p = s.get("practica")
+        if p:
+            practica = f"[{p[lang]}]({p['url']})" if p.get("url") else p[lang]
+        elif s.get("previsto"):
+            practica = f"<small>{t['previsto_en'].format(p=s['previsto'])}</small>"
+        else:
+            practica = "–"
+        out.append(f"| **{s[lang]}** | {cursos} | {practica} |")
+    out += ["", "</div>"]
+    return "\n".join(out) + "\n"
+
+
 def on_page_markdown(markdown, page, config, files):
-    if MARKER not in markdown:
-        return markdown
     lang = config["theme"]["language"]
-    return markdown.replace(MARKER, render(load(), lang))
+    if COMPETENCIES_MARKER in markdown:
+        markdown = markdown.replace(COMPETENCIES_MARKER, render_competencies(load_competencies(), lang))
+    if MARKER in markdown:
+        markdown = markdown.replace(MARKER, render(load(), lang))
+    return markdown
 
 
 if __name__ == "__main__":
     # Self-test, run by CI: the YAML parses and both languages render.
     cursos = load()
+    competencies = load_competencies()
     for lang in ("es", "en"):
         assert "|" in render(cursos, lang)
+        assert "|" in render_competencies(competencies, lang)
     for c in cursos:
         if c.get("certificado") and "udemy.com/certificate/" in str(c["certificado"]):
             assert _cert_image(c), f"missing docs/certificados image for {c['titulo']!r}"
-    print(f"ok: {len(cursos)} courses")
+    print(f"ok: {len(cursos)} courses, {len(competencies)} competencies")
