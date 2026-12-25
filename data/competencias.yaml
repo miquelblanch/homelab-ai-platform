@@ -1,0 +1,181 @@
+# Competency map shown at the top of the "Mapa de Competencias /
+# Competency Map" page (docs/cursos.md).
+#
+# One row per competency: what backs it in training and in hands-on work. Only what
+# has really been done goes in `practica`; an empty one is shown as "–".
+# Levels (0-4) are not here: they live in data/progreso.yaml.
+#
+# Fields per competency
+#   es / en    name in each language
+#   cursos     list of {titulo, corto}. `titulo` must match data/cursos.yaml
+#              exactly: progress and certificate come from there, so they are
+#              never copied here. Courses with `mostrar: false` are skipped.
+#   practica   {es, en, url?}: hands-on experience (url: link to the evidence)
+#   previsto   roadmap project where the practice is planned, e.g. P5 (optional)
+
+- es: LLMs y prompting
+  en: LLMs and prompting
+  cursos:
+    - {titulo: "AI Engineer Core Track: LLM Engineering, RAG, QLoRA, Agents", corto: AI Engineer Core Track}
+  practica:
+    es: LLMs por API en el homelab, para diagnosticar averías y redactar informes
+    en: LLMs via API in the homelab, to diagnose incidents and write reports
+
+- es: RAG
+  en: RAG
+  cursos:
+    - {titulo: "AI Engineer Core Track: LLM Engineering, RAG, QLoRA, Agents", corto: AI Engineer Core Track}
+  practica:
+    es: Búsqueda híbrida en producción y comparativa de buscadores en P1
+    en: Hybrid search in production and a retriever comparison in P1
+    url: case-studies/rag.md
+
+- es: Evals
+  en: Evals
+  cursos:
+    - {titulo: "Testing AI Systems with DeepEval: AI Agents, Chatbots & RAG", corto: DeepEval}
+  practica:
+    es: "P1: 100 preguntas de referencia y un juez LLM contrastado con 10 etiquetas propias"
+    en: "P1: 100 reference questions and an LLM judge checked against 10 of my own labels"
+    url: https://github.com/miquelblanch/ai-engineering-lab/tree/main/projects/p1-rag-evals-lab
+
+- es: Agentes
+  en: Agents
+  cursos:
+    - {titulo: "Curso n8n. Crea Agentes de IA Sin Programar", corto: "n8n: Agentes de IA"}
+    - {titulo: "Curso n8n. Agentes de IA Avanzados: MCP, WhatsApp, Voz", corto: "n8n: Agentes avanzados"}
+    - {titulo: "AI Engineer Agentic Track: Agents & MCP", corto: AI Engineer Agentic Track}
+    - {titulo: "Hermes Agent: Build a Self-Improving AI Agent", corto: Hermes Agent}
+  practica:
+    es: Agente por Telegram con herramientas reales; las reparaciones nuevas las confirma una persona
+    en: Telegram agent with real tools; new repairs are confirmed by a person
+    url: case-studies/agent.md
+
+- es: MCP
+  en: MCP
+  cursos:
+    - {titulo: "Curso de MCP: Conecta LLMs y Agentes de IA con Apps Externas", corto: MCP}
+  practica:
+    es: Servidores MCP de terceros operados con agentes; ninguno propio todavía
+    en: Third-party MCP servers operated with agents; none of my own yet
+
+- es: Agentes de código
+  en: Coding agents
+  cursos:
+    - {titulo: "Curso Completo de Claude Code", corto: Claude Code}
+  practica:
+    es: Homelab construido con Claude Code y skills de Claude propias
+    en: Homelab built with Claude Code, plus my own Claude skills
+
+- es: Spec-Driven Development
+  en: Spec-Driven Development
+  cursos:
+    - {titulo: "Spec Driven Development (SDD) y Agentes IA", corto: SDD y Agentes IA}
+  practica:
+    es: 26 specs públicas del sistema de monitorización
+    en: 26 public specs for the monitoring system
+    url: https://github.com/miquelblanch/homelab-ai-monitoring
+
+- es: IA en la empresa
+  en: AI in the enterprise
+  cursos:
+    - {titulo: "AI FDE: The Forward Deployed Engineer & Agentic AI Architect", corto: AI FDE}
+  practica:
+    es: Proyectos de IA en Talent y formación interna de IA generativa, en Grifols
+    en: AI projects in Talent and internal generative AI training, at Grifols
+    url: cv.md
+
+- es: Copilot Studio
+  en: Copilot Studio
+  cursos:
+    - {titulo: "Curso Completo de Microsoft Copilot Studio", corto: Copilot Studio}
+
+- es: LangChain y LangGraph
+  en: LangChain and LangGraph
+  cursos:
+    - {titulo: "Curso Completo: LangChain, LangGraph y Agentes IA con Python", corto: LangChain y LangGraph}
+  previsto: P7
+
+- es: Modelos locales
+  en: Local models
+  cursos:
+    - {titulo: "Ollama & Local LLMs: Fine-Tune, Deploy, Build Python AI Apps", corto: Ollama & Local LLMs}
+  practica:
+    es: Embeddings locales con Ollama; un modelo de 9B probado y retirado
+    en: Local embeddings with Ollama; a 9B model tried and retired
+
+- es: Fine-tuning
+  en: Fine-tuning
+  cursos:
+    - {titulo: "LLM Fine-Tuning for Beginners: HuggingFace & Unsloth", corto: LLM Fine-Tuning}
+  previsto: P5
+
+- es: Deep Learning
+  en: Deep learning
+  cursos:
+    - {titulo: "Inteligencia Artificial y Deep Learning desde cero en Python", corto: IA y Deep Learning}
+    - {titulo: "LLMs from Scratch: Build, Align & Fine-Tune with PyTorch", corto: LLMs from Scratch}
+  previsto: P5
+
+- es: Machine Learning
+  en: Machine learning
+  cursos:
+    - {titulo: "Machine Learning y Data Science con Python", corto: ML y Data Science}
+
+- es: Python y backend
+  en: Python and backend
+  cursos:
+    - {titulo: "Curso completo de Python", corto: Python}
+    - {titulo: "The Modern Python 3 Bootcamp", corto: Modern Python 3}
+  practica:
+    es: Unos 18 servicios FastAPI y Flask en Docker, desarrollados con Claude
+    en: Around 18 FastAPI and Flask services on Docker, developed with Claude
+
+- es: Datos y SQL
+  en: Data and SQL
+  cursos:
+    - {titulo: "The Ultimate MySQL Bootcamp", corto: MySQL}
+    - {titulo: "The Ultimate Pandas Bootcamp: Advanced Python Data Analysis", corto: Pandas}
+    - {titulo: "Análisis de Redes Organizacionales para Impacto Estratégico", corto: Redes organizacionales}
+  practica:
+    es: PostgreSQL y SQLite en el homelab
+    en: PostgreSQL and SQLite in the homelab
+
+- es: Power Platform
+  en: Power Platform
+  cursos:
+    - {titulo: "Power BI Desktop", corto: Power BI}
+    - {titulo: "Mastering Microsoft Power Apps 2026: From Zero to Hero", corto: Power Apps}
+    - {titulo: "Mastering Microsoft Power Automate 2026: From Zero to Hero", corto: Power Automate}
+    - {titulo: "Build Solutions with Power Apps, Power Automate & SharePoint", corto: Power Apps + SharePoint}
+  practica:
+    es: Power BI y analítica de RR. HH. en el trabajo
+    en: Power BI and HR analytics at work
+    url: cv.md
+
+- es: Git y CI
+  en: Git and CI
+  cursos:
+    - {titulo: "Ultimate GIT", corto: Ultimate GIT}
+  practica:
+    es: Repos públicos con pull requests, tests y escaneo de secretos
+    en: Public repos with pull requests, tests and secret scanning
+    url: https://github.com/miquelblanch/homelab-ai-platform
+
+- es: Sistemas y operación
+  en: Systems and operations
+  cursos:
+    - {titulo: "Curso completo de Linux y Shell Script", corto: Linux y Shell Script}
+  practica:
+    es: 51 contenedores, backups verificados y chaos engineering; 17 años en infraestructura y servicio
+    en: 51 containers, verified backups and chaos engineering; 17 years in infrastructure and service
+    url: case-studies/reliability.md
+
+- es: Seguridad
+  en: Security
+  cursos:
+    - {titulo: "Ciberseguridad Defensiva", corto: Ciberseguridad Defensiva}
+  practica:
+    es: Auditoría de seguridad del homelab
+    en: Security audit of the homelab
+    url: case-studies/security.md

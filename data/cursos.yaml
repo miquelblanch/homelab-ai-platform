@@ -1,4 +1,4 @@
-# Courses shown on the "Cursos / Courses" page.
+# Courses shown on the "Mapa de Competencias / Competency Map" page.
 #
 # Edit this file (not the page): the build turns it into the page in both
 # languages. Update it at the monthly review, copying the progress from Udemy.
@@ -171,7 +171,7 @@
 - titulo: "Power BI Desktop"
   plataforma: Udemy
   tema: datos
-  avance: 99
+  avance: 100
   fin: 2023-04
   certificado: https://www.udemy.com/certificate/UC-503e2842-7370-41d1-a7aa-618041131912/
 

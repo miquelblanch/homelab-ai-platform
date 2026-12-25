@@ -80,7 +80,7 @@ plugins:
             credentials in this documentation are illustrative.
           nav_translations:
             Inicio: Home
-            Cursos: Courses
+            Mapa de Competencias: Competency Map
             Progreso: Progress
             Un sitio bilingüe con dominio propio: A bilingual site on its own domain
             Un re-ranker con LLM: An LLM reranker
@@ -97,7 +97,8 @@ plugins:
 nav:
   - Inicio: index.md
   - CV: cv.md
-  - Cursos: cursos.md
+  # The file keeps its name so existing links to /cursos/ still work.
+  - Mapa de Competencias: cursos.md
   - Progreso: progreso.md
   - Learning log:
       - learning-log/index.md

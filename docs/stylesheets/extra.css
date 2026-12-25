@@ -215,6 +215,27 @@
   white-space: nowrap;
 }
 
+/* Competency map (rendered by hooks/cursos.py): fit its three columns on a phone. */
+@media screen and (max-width: 44.9375em) {
+  .md-typeset .competency-map table:not([class]) {
+    font-size: 0.64rem;
+  }
+  .md-typeset .competency-map table:not([class]) :is(th, td) {
+    min-width: 0;
+    padding: 0.5rem 0.4rem;
+    overflow-wrap: anywhere;
+  }
+  .md-typeset .competency-map table:not([class]) th {
+    font-size: 0.56rem;
+  }
+  .md-typeset .competency-map table:not([class]) :is(th, td):first-child {
+    width: 27%;
+  }
+  .md-typeset .competency-map table:not([class]) :is(th, td):nth-child(2) {
+    width: 33%;
+  }
+}
+
 /* Skill level dots (rendered by hooks/progreso.py). */
 .lvl-dots {
   white-space: nowrap;
