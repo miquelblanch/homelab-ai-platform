@@ -39,7 +39,7 @@ Ingeniero de telecomunicaciones y electrónica con dos etapas: **17 años en inf
 
 | Título | Centro |
 | --- | --- |
-| Máster en Big Data & Analytics (Business Intelligence)<br><small>Ingeniería de datos y bases de datos, SQL, Python y R, arquitectura Big Data, visualización y cuadros de mando, modelos predictivos y Deep Learning.<br>TFM en grupo: modelo predictivo en Python para la selección de personal en Dawn Foods (caso de estudio), comparando regresión logística y XGBoost. <a href="#cert-eae">Ver título</a></small> | EAE Business School Barcelona (2023 – 2024) |
+| Máster en Big Data & Analytics (Business Intelligence)<br><small>Ingeniería de datos y bases de datos, SQL, Python y R, arquitectura Big Data, visualización y cuadros de mando, modelos predictivos y Deep Learning.<br>TFM en grupo: modelo predictivo en Python para la selección de personal en Dawn Foods (caso de estudio), con datos anonimizados, comparando regresión logística y XGBoost. <a href="#cert-eae">Ver título</a></small> | EAE Business School Barcelona (2023 – 2024) |
 | Máster en Sociedad de la Información (Excelente) | UOC |
 | Ingeniería Electrónica | La Salle – Universitat Ramon Llull (1996 – 1999) |
 | Ingeniería Técnica de Telecomunicaciones | UPC (1992 – 1995) |
