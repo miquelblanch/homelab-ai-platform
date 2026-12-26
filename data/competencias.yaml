@@ -309,6 +309,10 @@ base:
       url: cv.md
     cursos:
       - {titulo: "Machine Learning y Data Science con Python", corto: ML y Data Science}
+    practica:
+      es: "TFM en grupo: modelo predictivo para la selección de personal (regresión logística frente a XGBoost), sin puesta en producción"
+      en: "Master's thesis in a group: a predictive model for hiring (logistic regression against XGBoost), not deployed"
+      url: cv.md
 
   - es: Python y backend
     en: Python and backend
