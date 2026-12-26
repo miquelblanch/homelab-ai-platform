@@ -39,7 +39,7 @@ Telecommunications and electronics engineer with two careers: **17 years in infr
 
 | Degree | Institution |
 | --- | --- |
-| Master in Big Data & Analytics (Business Intelligence)<br><small>Data engineering and databases, SQL, Python and R, Big Data architecture, visualisation and dashboards, predictive models and deep learning.<br>Master's thesis (group work): a predictive model in Python for hiring, comparing logistic regression and XGBoost. <a href="#cert-eae">View degree</a></small> | EAE Business School Barcelona (2023 – 2024) |
+| Master in Big Data & Analytics (Business Intelligence)<br><small>Data engineering and databases, SQL, Python and R, Big Data architecture, visualisation and dashboards, predictive models and deep learning.<br>Master's thesis (group work): a predictive model in Python for hiring at Dawn Foods (case study), comparing logistic regression and XGBoost. <a href="#cert-eae">View degree</a></small> | EAE Business School Barcelona (2023 – 2024) |
 | Master's in Information Society (Distinction) | UOC |
 | Electronic Engineering | La Salle – Universitat Ramon Llull (1996 – 1999) |
 | Telecommunications Engineering (3-year degree) | UPC (1992 – 1995) |
