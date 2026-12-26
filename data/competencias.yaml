@@ -260,28 +260,41 @@ competencias:
       en: A complete own harness (loop, tools, context, memory, permissions and budget) for an agent that operates the homelab, measured with evals and published.
 
   - id: sre
-    es: Producción, SRE y SDD
-    en: Production, SRE and SDD
-    corto: {es: SRE · SDD, en: SRE · SDD}
+    es: Producción y SRE
+    en: Production and SRE
+    corto: {es: SRE, en: SRE}
     nivel: 4
     objetivo: 4
     hitos: {}
     cursos:
-      - {titulo: "Spec Driven Development (SDD) y Agentes IA", corto: SDD y Agentes IA}
       - {titulo: "Curso completo de Linux y Shell Script", corto: Linux y Shell Script}
     evidencia:
       - es: Autorreparación verificada, backups verificados y ~100 experimentos de caos.
         en: Verified self-healing, verified backups and ~100 chaos experiments.
         url: case-studies/reliability.md
-      - es: 26 specs públicas de SDD del sistema de monitorización.
-        en: 26 public SDD specs for the monitoring system.
-        url: https://github.com/miquelblanch/homelab-ai-monitoring
       - es: 17 años en infraestructura y servicio.
         en: 17 years in infrastructure and service.
         url: cv.md
     meta:
-      es: Se mantiene; cada proyecto del roadmap se hace con SDD.
-      en: Kept; every roadmap project is built with SDD.
+      es: "Se mantiene: la autorreparación, las copias y los experimentos de caos se siguen midiendo en producción."
+      en: "Kept: self-healing, backups and chaos experiments are still measured in production."
+
+  - id: software
+    es: Ingeniería de software (SDD)
+    en: Software engineering (SDD)
+    corto: {es: Software · SDD, en: Software · SDD}
+    nivel: 3
+    objetivo: 4
+    hitos: {}
+    cursos:
+      - {titulo: "Spec Driven Development (SDD) y Agentes IA", corto: SDD y Agentes IA}
+    evidencia:
+      - es: 26 specs públicas de Spec-Driven Development (SDD) del sistema de monitorización del homelab.
+        en: 26 public Spec-Driven Development (SDD) specs for the homelab monitoring system.
+        url: https://github.com/miquelblanch/homelab-ai-monitoring
+    meta:
+      es: Un proyecto del roadmap hecho con SDD de principio a fin, con las specs públicas y el resultado medido (defectos y retrabajo).
+      en: A roadmap project built with SDD end to end, with public specs and a measured result (defects and rework).
 
 base:
   - es: LLMs y prompting
