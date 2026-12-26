@@ -6,16 +6,10 @@ hide:
 
 # Roadmap progress
 
-How the year's projects are going and where I stand on each AI Engineering skill, with the evidence behind it.
-
-## Projects
+How the roadmap projects are going.
 
 <!-- proyectos -->
 
-## Skills
+The level of each competency, with what backs it, is on the [Competency Map](cursos.md).
 
-A level only goes up when there is something published that proves it.
-
-<!-- progreso -->
-
-<small>This page is generated from `data/proyectos.yaml` and `data/progreso.yaml`, and updated at the monthly review.</small>
+<small>This page is generated from `data/proyectos.yaml` and updated at the monthly review.</small>

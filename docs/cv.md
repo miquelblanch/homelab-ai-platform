@@ -56,4 +56,4 @@ ITIL v3 Foundations · DevOps Foundations · PMI (Telvent) · Cambridge CAE (ing
 | Operación | Docker, Traefik, monitorización, backups verificados, chaos engineering |
 | Datos y negocio | Power BI, Power Platform, analítica de RR. HH. |
 
-El nivel de cada competencia de AI Engineering, con su evidencia, estará en la sección **Progreso**.
+El nivel de cada competencia de AI Engineering, con su evidencia, está en el [Mapa de Competencias](cursos.md).

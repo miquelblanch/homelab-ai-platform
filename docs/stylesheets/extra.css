@@ -215,28 +215,93 @@
   white-space: nowrap;
 }
 
-/* Competency map (rendered by hooks/cursos.py): fit its three columns on a phone. */
+/* Competency map (rendered by hooks/competencias.py). On a phone every row
+   becomes a card: the hook passes the column names as --h2, --h3... */
+.md-typeset .competency-map table:not([class]) th {
+  min-width: 0;
+}
+.md-typeset .competency-map--levels table:not([class]) :is(th, td) {
+  padding-inline: 0.7rem;
+}
+.md-typeset .competency-map--levels table:not([class]) :is(th, td):first-child {
+  min-width: 7rem;
+}
+.md-typeset .competency-map--levels table:not([class]) :is(th, td):nth-child(3) {
+  min-width: 10rem;
+}
+.md-typeset .competency-map--levels table:not([class]) :is(th, td):last-child {
+  min-width: 6rem;
+}
 @media screen and (max-width: 44.9375em) {
-  .md-typeset .competency-map table:not([class]) {
-    font-size: 0.64rem;
+  .md-typeset .competency-map .md-typeset__table,
+  .md-typeset .competency-map table:not([class]),
+  .md-typeset .competency-map table:not([class]) :is(tbody, tr, td) {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
   }
-  .md-typeset .competency-map table:not([class]) :is(th, td) {
+  .md-typeset .competency-map table:not([class]) {
+    border: 0;
+  }
+  .md-typeset .competency-map table:not([class]) thead {
+    display: none;
+  }
+  .md-typeset .competency-map table:not([class]) tr {
+    margin-bottom: 0.7rem;
+    padding: 0.6rem 0.8rem;
+    border: 1px solid var(--pg-line);
+    border-radius: 4px;
+    background: var(--pg-card);
+  }
+  .md-typeset .competency-map table:not([class]) td,
+  .md-typeset .competency-map--levels table:not([class]) td:nth-child(n) {
     min-width: 0;
-    padding: 0.5rem 0.4rem;
+    padding: 0.2rem 0;
+    border: 0;
     overflow-wrap: anywhere;
   }
-  .md-typeset .competency-map table:not([class]) th {
-    font-size: 0.56rem;
+  .md-typeset .competency-map table:not([class]) td:first-child {
+    font-size: 0.8rem;
   }
-  .md-typeset .competency-map table:not([class]) :is(th, td):first-child {
-    width: 27%;
+  .md-typeset .competency-map table:not([class]) td:not(:first-child)::before {
+    display: block;
+    font: 600 0.58rem var(--md-code-font-family);
+    color: var(--pg-muted);
   }
-  .md-typeset .competency-map table:not([class]) :is(th, td):nth-child(2) {
-    width: 33%;
+  .md-typeset .competency-map table:not([class]) td:nth-child(2)::before { content: var(--h2); }
+  .md-typeset .competency-map table:not([class]) td:nth-child(3)::before { content: var(--h3); }
+  .md-typeset .competency-map table:not([class]) td:nth-child(4)::before { content: var(--h4); }
+  .md-typeset .competency-map table:not([class]) td:nth-child(5)::before { content: var(--h5); }
+  /* Level and next milestone share a line, right under the name. */
+  .md-typeset .competency-map--levels table:not([class]) tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 0.8rem;
   }
+  .md-typeset .competency-map--levels table:not([class]) td:nth-child(1),
+  .md-typeset .competency-map--levels table:not([class]) td:nth-child(3),
+  .md-typeset .competency-map--levels table:not([class]) td:nth-child(4) {
+    grid-column: 1 / -1;
+  }
+  .md-typeset .competency-map--levels table:not([class]) td:nth-child(3) { order: 1; }
+  .md-typeset .competency-map--levels table:not([class]) td:nth-child(4) { order: 2; }
+}
+/* Collapsible blocks follow the site accent instead of Material's blue. */
+.md-typeset details.note {
+  border-color: var(--pg-line);
+  border-radius: 4px;
+}
+.md-typeset details.note > summary {
+  background-color: var(--pg-card);
+}
+.md-typeset details.note > summary::before {
+  background-color: var(--md-accent-fg-color);
+}
+.md-typeset details.note > summary::after {
+  color: var(--md-accent-fg-color);
 }
 
-/* Skill level dots (rendered by hooks/progreso.py). */
+/* Skill level dots (rendered by hooks/competencias.py). */
 .lvl-dots {
   white-space: nowrap;
 }
@@ -529,7 +594,7 @@
   white-space: nowrap;
 }
 
-/* Skills radar (inline SVG rendered by hooks/progreso.py). */
+/* Competency radar (inline SVG rendered by hooks/competencias.py). */
 .md-typeset .rd {
   margin: 1rem auto 1.4rem;
   width: 100%;
