@@ -59,7 +59,7 @@ competencias:
     es: Observabilidad de LLM
     en: LLM observability
     corto: {es: Observabilidad, en: Observability}
-    nivel: 1
+    nivel: 2
     objetivo: 4
     hitos: {2027-02: 3, 2027-06: 4}
     evidencia:
