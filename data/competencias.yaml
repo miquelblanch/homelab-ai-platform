@@ -45,8 +45,8 @@ competencias:
       - es: "P1: golden set de 100 preguntas y harness de recuperación (BM25, denso, RRF y re-ranker con LLM) medido con MRR y nDCG@10."
         en: "P1: 100-question golden set and a retrieval harness (BM25, dense, RRF and an LLM re-ranker) measured with MRR and nDCG@10."
         url: https://github.com/miquelblanch/ai-engineering-lab/tree/main/projects/p1-rag-evals-lab
-      - es: "P1: juez LLM en local (Muse Glimmer 30B), elegido con una regla fijada antes de medir: acierta 80 de 80 en un examen con errores plantados. Falta probarlo con respuestas reales."
-        en: "P1: local LLM judge (Muse Glimmer 30B), chosen by a rule fixed before measuring: 80 out of 80 on an exam with planted errors. Still to be tested on real answers."
+      - es: "P1: juez LLM en local (Muse Glimmer 30B), elegido con una regla fijada antes de medir: acierta 80 de 80 en un examen con errores plantados. Ya puntúa respuestas reales; falta contrastar esas notas con etiquetas propias."
+        en: "P1: local LLM judge (Muse Glimmer 30B), chosen by a rule fixed before measuring: 80 out of 80 on an exam with planted errors. It already scores real answers; those scores are still to be checked against my own labels."
         url: https://github.com/miquelblanch/ai-engineering-lab/tree/main/projects/p1-rag-evals-lab#can-i-trust-the-judge
       - es: "P1: ejercicios con DeepEval sobre mi propio corpus, con una prueba de faithfulness con mentiras plantadas."
         en: "P1: DeepEval exercises on my own corpus, with a faithfulness test using planted lies."
@@ -65,6 +65,9 @@ competencias:
     evidencia:
       - es: Coste por llamada anotado a mano; control de saldo de APIs.
         en: Per-call cost noted by hand; API balance monitoring.
+      - es: "P1: primeras trazas en un Langfuse autoalojado, con el tiempo, el coste y la nota de cada paso (buscar, responder y juzgar). Una de ellas localizó el paso que fallaba en una pregunta."
+        en: "P1: first traces in a self-hosted Langfuse, with the time, cost and score of each step (search, answer and judge). One of them located the failing step in a question."
+        url: https://github.com/miquelblanch/ai-engineering-lab/tree/main/projects/p1-rag-evals-lab#what-happens-inside-one-question
     meta:
       es: Trazas, coste y latencia de todos los LLM en Langfuse, con alertas y un case study con 3 meses de datos.
       en: Traces, cost and latency for every LLM in Langfuse, with alerts and a case study on 3 months of data.
@@ -85,6 +88,9 @@ competencias:
       - es: "P1: dos modelos de embeddings comparados con 100 preguntas (`bge-m3` y `qwen3-embedding:0.6b`): empate, así que sigue `bge-m3`."
         en: "P1: two embedding models compared on 100 questions (`bge-m3` and `qwen3-embedding:0.6b`): a tie, so `bge-m3` stays."
         url: https://github.com/miquelblanch/ai-engineering-lab/tree/main/projects/p1-rag-evals-lab#two-embedding-models-hypothesis-written-2026-12-25-before-any-run
+      - es: "P1: 3 fragmentos por documento frente a 5, con 80 preguntas: 65 y 67 respuestas aprobadas. La mejora no llega a la regla fijada antes de medir, así que siguen 3."
+        en: "P1: 3 chunks per document against 5, on 80 questions: 65 and 67 answers pass. The gain falls short of the rule fixed before measuring, so 3 stay."
+        url: https://github.com/miquelblanch/ai-engineering-lab/tree/main/projects/p1-rag-evals-lab#what-happens-inside-one-question
     meta:
       es: Comparativa publicada de recuperación, chunking y embeddings, con la decisión tomada por números.
       en: Published comparison of retrieval, chunking and embeddings, with the decision made by the numbers.
