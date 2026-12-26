@@ -1,6 +1,6 @@
 """MkDocs hook: roadmap milestone line from data/proyectos.yaml.
 
-Same pattern as hooks/progreso.py: the page keeps a `<!-- proyectos -->`
+Same pattern as hooks/cursos.py: the page keeps a `<!-- proyectos -->`
 marker and this hook replaces it at build time, in the language being built.
 
 Output is static HTML, CSS and a little inline SVG (no JavaScript): the

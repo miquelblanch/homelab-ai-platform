@@ -48,7 +48,7 @@ theme:
 # Build-time Python hooks (built into MkDocs, no extra dependency).
 hooks:
   - hooks/cursos.py
-  - hooks/progreso.py
+  - hooks/competencias.py
   - hooks/proyectos.py
 
 plugins:

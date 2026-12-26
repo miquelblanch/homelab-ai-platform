@@ -6,9 +6,15 @@ hide:
 
 # Competency Map
 
-What I have studied and what I have done in each area. The level of each AI Engineering competency is on the [Progress](progreso.md) page.
+Where I stand on each competency, what I have studied and what I have done. A level only goes up when there is something published that proves it. The projects that raise them are on the [Progress](progreso.md) page.
 
 <!-- competencias -->
+
+## Technical foundations
+
+What holds up everything above. No level: they are not competencies I aim to raise this year, but without them there would be no homelab.
+
+<!-- base-tecnica -->
 
 ## Courses
 

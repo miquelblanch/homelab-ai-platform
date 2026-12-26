@@ -6,9 +6,15 @@ hide:
 
 # Mapa de Competencias
 
-Qué he estudiado y qué he hecho en cada tema. El nivel de cada competencia de AI Engineering está en [Progreso](progreso.md).
+Dónde estoy en cada competencia, qué he estudiado y qué he hecho. Un nivel solo sube cuando hay algo publicado que lo demuestre. Los proyectos con los que las subo están en [Progreso](progreso.md).
 
 <!-- competencias -->
+
+## Base técnica
+
+Lo que sostiene todo lo anterior. Sin nivel: no son competencias que quiera subir este año, pero sin ellas no habría homelab.
+
+<!-- base-tecnica -->
 
 ## Cursos
 
