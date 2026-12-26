@@ -65,8 +65,8 @@ competencias:
     evidencia:
       - es: Coste por llamada anotado a mano; control de saldo de APIs.
         en: Per-call cost noted by hand; API balance monitoring.
-      - es: "P1: primeras trazas en un Langfuse autoalojado, con el tiempo, el coste y la nota de cada paso (buscar, responder y juzgar). Una de ellas localizó el paso que fallaba en una pregunta."
-        en: "P1: first traces in a self-hosted Langfuse, with the time, cost and score of each step (search, answer and judge). One of them located the failing step in a question."
+      - es: "P1: primeras trazas en un Langfuse autoalojado, con el tiempo y el coste de cada paso (buscar, responder y juzgar) y la nota del juez. Una de ellas localizó el paso que fallaba en una pregunta."
+        en: "P1: first traces in a self-hosted Langfuse, with the time and cost of each step (search, answer and judge) and the judge's score. One of them located the failing step in a question."
         url: https://github.com/miquelblanch/ai-engineering-lab/tree/main/projects/p1-rag-evals-lab#what-happens-inside-one-question
     meta:
       es: Trazas, coste y latencia de todos los LLM en Langfuse, con alertas y un case study con 3 meses de datos.
