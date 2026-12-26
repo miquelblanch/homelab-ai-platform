@@ -45,8 +45,11 @@ competencias:
       - es: "P1: golden set de 100 preguntas y harness de recuperación (BM25, denso, RRF y re-ranker con LLM) medido con MRR y nDCG@10."
         en: "P1: 100-question golden set and a retrieval harness (BM25, dense, RRF and an LLM re-ranker) measured with MRR and nDCG@10."
         url: https://github.com/miquelblanch/ai-engineering-lab/tree/main/projects/p1-rag-evals-lab
-      - es: "P1: ejercicios con DeepEval: juez G-Eval calibrado contra 10 etiquetas propias (8/10) y prueba de faithfulness con mentiras plantadas."
-        en: "P1: DeepEval exercises: a G-Eval judge calibrated against 10 of my own labels (8/10) and a faithfulness test with planted lies."
+      - es: "P1: juez LLM en local (Muse Glimmer 30B), elegido con una regla fijada antes de medir: acierta 80 de 80 en un examen con errores plantados. Falta probarlo con respuestas reales."
+        en: "P1: local LLM judge (Muse Glimmer 30B), chosen by a rule fixed before measuring: 80 out of 80 on an exam with planted errors. Still to be tested on real answers."
+        url: https://github.com/miquelblanch/ai-engineering-lab/tree/main/projects/p1-rag-evals-lab#can-i-trust-the-judge
+      - es: "P1: ejercicios con DeepEval sobre mi propio corpus, con una prueba de faithfulness con mentiras plantadas."
+        en: "P1: DeepEval exercises on my own corpus, with a faithfulness test using planted lies."
         url: https://github.com/miquelblanch/ai-engineering-lab/tree/main/projects/p1-rag-evals-lab/exercises
     meta:
       es: Harness propio con golden set, LLM-as-judge calibrado contra etiquetas humanas y evals en CI que bloquean regresiones.
@@ -79,6 +82,9 @@ competencias:
       - es: Búsqueda híbrida (pgvector + BM25 + RRF) sobre ~2.000 páginas, en producción.
         en: Hybrid search (pgvector + BM25 + RRF) over ~2,000 pages, in production.
         url: case-studies/rag.md
+      - es: "P1: dos modelos de embeddings comparados con 100 preguntas (`bge-m3` y `qwen3-embedding:0.6b`): empate, así que sigue `bge-m3`."
+        en: "P1: two embedding models compared on 100 questions (`bge-m3` and `qwen3-embedding:0.6b`): a tie, so `bge-m3` stays."
+        url: https://github.com/miquelblanch/ai-engineering-lab/tree/main/projects/p1-rag-evals-lab#two-embedding-models-hypothesis-written-2026-12-25-before-any-run
     meta:
       es: Comparativa publicada de recuperación, chunking y embeddings, con la decisión tomada por números.
       en: Published comparison of retrieval, chunking and embeddings, with the decision made by the numbers.
@@ -128,6 +134,9 @@ competencias:
     evidencia:
       - es: Embeddings locales con Ollama (`bge-m3`); un modelo local de 9B probado y retirado.
         en: Local embeddings with Ollama (`bge-m3`); a local 9B model tried and retired.
+      - es: "P1: un modelo de 30B en el Mac Mini M4 Pro como juez de respuestas: 4,3 s de mediana por respuesta y sin coste de API."
+        en: "P1: a 30B model on the Mac Mini M4 Pro as the answer judge: 4.3 s median per answer and no API cost."
+        url: https://github.com/miquelblanch/ai-engineering-lab/tree/main/projects/p1-rag-evals-lab#planted-errors
     meta:
       es: Benchmark publicado de 4+ modelos en el M4 Pro (calidad, tokens/s, memoria y €) y uno en producción.
       en: Published benchmark of 4+ models on the M4 Pro (quality, tokens/s, memory and €) and one in production.
