@@ -185,12 +185,14 @@ competencias:
     es: Copilot Studio
     en: Copilot Studio
     corto: {es: Copilot Studio, en: Copilot Studio}
-    nivel: 1
+    nivel: 2
     objetivo: 4
     hitos: {}
     cursos:
       - {titulo: "Curso Completo de Microsoft Copilot Studio", corto: Copilot Studio}
-    evidencia: []
+    evidencia:
+      - es: Agente de consulta de datos de los empleados de Grifols, creado con Copilot Studio.
+        en: Agent for querying Grifols employee data, built with Copilot Studio.
     meta:
       es: Un agente con evals, métricas de uso y coste, y su caso publicado sin datos internos o con una demo de datos inventados.
       en: An agent with evals, usage and cost metrics, and its case published without internal data or with a made-up data demo.
