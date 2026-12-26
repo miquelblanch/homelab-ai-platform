@@ -19,13 +19,13 @@
 #   cursos      list of {titulo, corto}. `titulo` must match data/cursos.yaml
 #               exactly: progress and certificate come from there, so they are
 #               never copied here. Courses with `mostrar: false` are skipped.
+#   formacion   {es, en, url?}: training that is not a course (optional)
 #   evidencia   list of {es, en, url?}: what backs the current level. Only what
 #               has really been done and can be public
 #   meta        {es, en}: what reaching the target level means
 #
 # `base`: technical foundations, a table without levels
-#   es / en, cursos   as above
-#   formacion         {es, en, url?}: training that is not a course (optional)
+#   es / en, cursos, formacion   as above
 #   practica          {es, en, url?}: hands-on experience ("–" when missing)
 
 actualizado: 2026-12-26
@@ -153,6 +153,10 @@ competencias:
     nivel: 1
     objetivo: 4
     hitos: {2027-10: 4}
+    formacion:
+      es: Máster en Big Data & Analytics (EAE)
+      en: Master in Big Data & Analytics (EAE)
+      url: cv.md
     cursos:
       - {titulo: "Inteligencia Artificial y Deep Learning desde cero en Python", corto: IA y Deep Learning}
       - {titulo: "LLMs from Scratch: Build, Align & Fine-Tune with PyTorch", corto: LLMs from Scratch}
@@ -282,16 +286,12 @@ competencias:
 base:
   - es: LLMs y prompting
     en: LLMs and prompting
-    formacion:
-      es: Máster en Big Data & Analytics (EAE)
-      en: Master in Big Data & Analytics (EAE)
-      url: cv.md
     cursos:
       - {titulo: "Curso Completo de IA Generativa: ChatGPT, Midjourney y más", corto: IA Generativa}
       - {titulo: "AI Engineer Core Track: LLM Engineering, RAG, QLoRA, Agents", corto: AI Engineer Core Track}
     practica:
-      es: LLMs por API en el homelab, para diagnosticar averías y redactar informes
-      en: LLMs via API in the homelab, to diagnose incidents and write reports
+      es: LLMs por API en el homelab, para diagnosticar averías y redactar informes; uso intensivo de prompting durante el máster
+      en: LLMs via API in the homelab, to diagnose incidents and write reports; heavy use of prompting during the master
 
   - es: Agentes de código
     en: Coding agents
@@ -303,6 +303,10 @@ base:
 
   - es: Machine Learning
     en: Machine learning
+    formacion:
+      es: Máster en Big Data & Analytics (EAE)
+      en: Master in Big Data & Analytics (EAE)
+      url: cv.md
     cursos:
       - {titulo: "Machine Learning y Data Science con Python", corto: ML y Data Science}
 
