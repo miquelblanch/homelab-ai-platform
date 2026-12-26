@@ -310,8 +310,8 @@ base:
     cursos:
       - {titulo: "Machine Learning y Data Science con Python", corto: ML y Data Science}
     practica:
-      es: "TFM en grupo: modelo predictivo para la selección de personal, con Dawn Foods como caso de estudio (regresión logística frente a XGBoost), sin puesta en producción"
-      en: "Master's thesis in a group: a predictive model for hiring, with Dawn Foods as the case study (logistic regression against XGBoost), not deployed"
+      es: "TFM en grupo: modelo predictivo para la selección de personal, con Dawn Foods como caso de estudio y datos anonimizados (regresión logística frente a XGBoost), sin puesta en producción"
+      en: "Master's thesis in a group: a predictive model for hiring, with Dawn Foods as the case study and anonymised data (logistic regression against XGBoost), not deployed"
       url: cv.md
 
   - es: Python y backend
