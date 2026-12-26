@@ -282,6 +282,10 @@ competencias:
 base:
   - es: LLMs y prompting
     en: LLMs and prompting
+    formacion:
+      es: Máster en Big Data & Analytics (EAE)
+      en: Master in Big Data & Analytics (EAE)
+      url: cv.md
     cursos:
       - {titulo: "Curso Completo de IA Generativa: ChatGPT, Midjourney y más", corto: IA Generativa}
       - {titulo: "AI Engineer Core Track: LLM Engineering, RAG, QLoRA, Agents", corto: AI Engineer Core Track}
@@ -304,6 +308,10 @@ base:
 
   - es: Python y backend
     en: Python and backend
+    formacion:
+      es: Máster en Big Data & Analytics (EAE)
+      en: Master in Big Data & Analytics (EAE)
+      url: cv.md
     cursos:
       - {titulo: "Curso completo de Python", corto: Python}
       - {titulo: "The Modern Python 3 Bootcamp", corto: Modern Python 3}
@@ -313,6 +321,10 @@ base:
 
   - es: Datos y SQL
     en: Data and SQL
+    formacion:
+      es: Máster en Big Data & Analytics (EAE)
+      en: Master in Big Data & Analytics (EAE)
+      url: cv.md
     cursos:
       - {titulo: "The Ultimate MySQL Bootcamp", corto: MySQL}
       - {titulo: "The Ultimate Pandas Bootcamp: Advanced Python Data Analysis", corto: Pandas}

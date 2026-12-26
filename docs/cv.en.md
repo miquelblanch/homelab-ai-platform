@@ -39,6 +39,7 @@ Telecommunications and electronics engineer with two careers: **17 years in infr
 
 | Degree | Institution |
 | --- | --- |
+| Master in Big Data & Analytics (Business Intelligence) | EAE Business School Barcelona (2023 – 2024) |
 | Master's in Information Society (Distinction) | UOC |
 | Electronic Engineering | La Salle – Universitat Ramon Llull (1996 – 1999) |
 | Telecommunications Engineering (3-year degree) | UPC (1992 – 1995) |
