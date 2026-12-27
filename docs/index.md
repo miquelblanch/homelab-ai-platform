@@ -61,4 +61,4 @@ Este sitio recoge lo que construyo, cómo lo mido y lo que aprendo por el camino
 
 | Sección | Qué tendrá |
 | --- | --- |
-| **Case studies** | Un caso por proyecto, con números: evals de RAG, un servidor MCP, benchmarks de modelos locales y más. |
+| **Case studies** | Un caso por proyecto, con números: evals de RAG, un servidor MCP, benchmarks de modelos locales y más. El primero: [¿Ayuda de verdad la búsqueda híbrida?](case-studies/hybrid-search.md) |

@@ -207,6 +207,10 @@ That last point isn't theoretical. The vault copy that gets indexed lived in a t
 
 ## What isn't evaluated
 
+!!! note "Update, 27 December 2026"
+
+    I have measured whether hybrid search helps, with a separate search engine built for the experiment: [Does hybrid search actually help?](hybrid-search.md) On my notes, it made results worse. The system described on this page has still not been measured.
+
 And this is where this page has to be honest, because it is the most important gap in the whole project.
 
 **There is no measurement of retrieval quality at all.** No set of questions with their correct answers, no precision, no recall, no comparison between strategies.

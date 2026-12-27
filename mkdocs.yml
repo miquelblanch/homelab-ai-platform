@@ -92,6 +92,7 @@ plugins:
             Auditoría de seguridad: Security audit
             Decisiones y errores: Decisions and mistakes
             Apuntes: Notes
+            ¿Ayuda la búsqueda híbrida?: Does hybrid search help?
             Métricas de evaluación RAG: RAG evaluation metrics
 
 nav:
@@ -107,6 +108,8 @@ nav:
   - Apuntes:
       - apuntes/index.md
       - Métricas de evaluación RAG: apuntes/metricas-rag.md
+  - Case studies:
+      - ¿Ayuda la búsqueda híbrida?: case-studies/hybrid-search.md
   - Homelab:
       - Visión general: homelab.md
       - Arquitectura: architecture.md
