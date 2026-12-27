@@ -1,3 +1,8 @@
+---
+hide:
+  - navigation
+---
+
 # El RAG
 
 > Recuperación híbrida sobre unas 2.000 páginas de dos fuentes que no se parecen en nada. La parte difícil no fue la búsqueda: fue la ingesta.

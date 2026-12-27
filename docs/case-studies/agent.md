@@ -1,3 +1,8 @@
+---
+hide:
+  - navigation
+---
+
 # El agente
 
 > Un agente que opera infraestructura real desde Telegram — cómo el intento de hacerlo barato con un modelo local falló en silencio, y por qué al final el mejor diseño fue que nada esencial dependiera de él.

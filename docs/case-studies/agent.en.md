@@ -1,3 +1,8 @@
+---
+hide:
+  - navigation
+---
+
 # The agent
 
 > An agent that operates real infrastructure from Telegram: how the attempt to make it cheap with a local model failed silently, and why the best design in the end was that nothing essential depended on it.

@@ -1,3 +1,8 @@
+---
+hide:
+  - navigation
+---
+
 # Fiabilidad
 
 > La distancia entre un sistema que reporta verde y un sistema que funciona.

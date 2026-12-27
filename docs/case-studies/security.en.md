@@ -1,3 +1,8 @@
+---
+hide:
+  - navigation
+---
+
 # Security audit
 
 > What happens when you audit a system you built yourself, and it turns out several controls were reporting on configuration rather than behaviour.

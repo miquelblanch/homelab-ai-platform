@@ -1,3 +1,8 @@
+---
+hide:
+  - navigation
+---
+
 # Auditoría de seguridad
 
 > Qué pasa cuando auditas un sistema que has construido tú, y resulta que varios controles informaban sobre la configuración en lugar de sobre el comportamiento.
