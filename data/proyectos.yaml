@@ -15,7 +15,7 @@
 # ritmo_plan: planned hours per week (roadmap §8), shown next to the real pace
 ritmo_plan: 7
 
-actualizado: 2026-12-26
+actualizado: 2026-12-27
 
 proyectos:
   - id: P0
@@ -36,12 +36,13 @@ proyectos:
   - id: P1
     es: RAG Evals Lab
     en: RAG Evals Lab
-    estado: en_curso
+    estado: hecho
     plan_inicio: 2026-12-15
     plan_fin: 2027-02-28
     inicio: 2026-11-22
+    fin: 2026-12-27
     horas_plan: 55
-    horas: 28
+    horas: 32
     resultado:
       es: "Case study: ¿ayuda de verdad la búsqueda híbrida?"
       en: "Case study: does hybrid retrieval actually help?"
