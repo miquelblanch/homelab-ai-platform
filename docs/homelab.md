@@ -1,3 +1,8 @@
+---
+hide:
+  - navigation
+---
+
 # Homelab AI Platform
 
 Una plataforma de IA autoalojada sobre un único Mac Mini M4 Pro. Da servicio a mi casa, pero está construida y operada con las prácticas que aplicaría a un sistema en producción: instrumentada, testeada, documentada y honesta sobre lo que hace mal.

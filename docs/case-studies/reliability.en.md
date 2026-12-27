@@ -1,3 +1,8 @@
+---
+hide:
+  - navigation
+---
+
 # Reliability
 
 > The distance between a system that reports green and a system that works.

@@ -1,3 +1,8 @@
+---
+hide:
+  - navigation
+---
+
 # Decisions and mistakes
 
 The other pages describe a system that works. This one is about how it got there, which was a lot less tidy.

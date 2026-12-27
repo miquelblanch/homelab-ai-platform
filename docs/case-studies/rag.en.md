@@ -1,3 +1,8 @@
+---
+hide:
+  - navigation
+---
+
 # The RAG
 
 > Hybrid retrieval over about 2,000 pages from two sources that look nothing alike. The hard part wasn't search: it was ingestion.

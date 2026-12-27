@@ -1,3 +1,8 @@
+---
+hide:
+  - navigation
+---
+
 # Homelab AI Platform
 
 A self-hosted AI platform on a single Mac Mini M4 Pro. It serves my home, but it is built and run with the practices I would apply to a production system: instrumented, tested, documented and honest about what it does badly.

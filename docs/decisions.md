@@ -1,3 +1,8 @@
+---
+hide:
+  - navigation
+---
+
 # Decisiones y errores
 
 Las demás páginas describen un sistema que funciona. Esta va de cómo llegó hasta ahí, que fue bastante menos limpio.
