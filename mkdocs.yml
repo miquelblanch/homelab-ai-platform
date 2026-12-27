@@ -94,6 +94,7 @@ plugins:
             Apuntes: Notes
             ¿Ayuda la búsqueda híbrida?: Does hybrid search help?
             Métricas de evaluación RAG: RAG evaluation metrics
+            P1 en un vistazo: P1 at a glance
 
 nav:
   - Inicio: index.md
@@ -108,6 +109,7 @@ nav:
   - Apuntes:
       - apuntes/index.md
       - Métricas de evaluación RAG: apuntes/metricas-rag.md
+      - P1 en un vistazo: apuntes/p1-en-un-vistazo.md
   - Case studies:
       - ¿Ayuda la búsqueda híbrida?: case-studies/hybrid-search.md
   - Homelab:

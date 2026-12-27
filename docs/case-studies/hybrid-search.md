@@ -136,4 +136,4 @@ También probé a que un modelo de lenguaje reordenara los resultados, y [mejor�
 
     Palabra clave: BM25. Semántica: embeddings `bge-m3` en local. Fusión: RRF con k = 60 sobre los 20 primeros documentos de cada lista. Medido el 27 de diciembre de 2026.
 
-El código, las 100 preguntas de los manuales y el registro de cada experimento están en [`ai-engineering-lab`](https://github.com/miquelblanch/ai-engineering-lab/tree/main/projects/p1-rag-evals-lab). Las preguntas de mis notas no se publican.
+El código, las 100 preguntas de los manuales y el registro de cada experimento están en [`ai-engineering-lab`](https://github.com/miquelblanch/ai-engineering-lab/tree/main/projects/p1-rag-evals-lab). Las preguntas de mis notas no se publican. El mapa de todo el proyecto está en mis apuntes: [P1 en un vistazo](../apuntes/p1-en-un-vistazo.md).

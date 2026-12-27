@@ -136,4 +136,4 @@ I also tried having a language model reorder the results, and [it helped a lot](
 
     Keyword: BM25. Semantic: local `bge-m3` embeddings. Fusion: RRF with k = 60 over the top 20 documents of each list. Measured on 27 December 2026.
 
-The code, the 100 questions about the manuals and the log of every experiment are in [`ai-engineering-lab`](https://github.com/miquelblanch/ai-engineering-lab/tree/main/projects/p1-rag-evals-lab). The questions about my notes are not published.
+The code, the 100 questions about the manuals and the log of every experiment are in [`ai-engineering-lab`](https://github.com/miquelblanch/ai-engineering-lab/tree/main/projects/p1-rag-evals-lab). The questions about my notes are not published. The map of the whole project is in my notes section: [P1 at a glance](../apuntes/p1-en-un-vistazo.md).
