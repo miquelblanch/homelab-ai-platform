@@ -95,6 +95,8 @@ plugins:
             ¿Ayuda la búsqueda híbrida?: Does hybrid search help?
             Métricas de evaluación RAG: RAG evaluation metrics
             P1 en un vistazo: P1 at a glance
+            Metodología: Methodology
+            Cómo afinar un RAG: How to tune a RAG
 
 nav:
   - Inicio: index.md
@@ -113,6 +115,8 @@ nav:
   - Case studies:
       - case-studies/index.md
       - ¿Ayuda la búsqueda híbrida?: case-studies/hybrid-search.md
+  - Metodología:
+      - Cómo afinar un RAG: metodologia/optimizar-rag.md
   - Homelab:
       - Visión general: homelab.md
       - Arquitectura: architecture.md
