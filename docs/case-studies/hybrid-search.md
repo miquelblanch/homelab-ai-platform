@@ -106,6 +106,7 @@ Un ejemplo inventado: el asistente de formación de una empresa. Si los empleado
 
 ## Hasta dónde llega esto
 
+- **Medí si cada búsqueda encuentra el documento, no si la respuesta final mejora.** No comparé las respuestas del asistente con una búsqueda y con otra.
 - **La victoria en los manuales no está demostrada.** Supera por muy poco el margen que fijé, y con 100 preguntas la diferencia todavía podría deberse al azar.
 - **En mis notas son solo 30 preguntas**, sobre una única colección. Dice que la híbrida no siempre ayuda, no que siempre estorbe en unas notas personales.
 - **La prueba de mis notas perjudica a la palabra clave.** En la mitad de las preguntas se pidió evitar las palabras de la nota. Parte de la caída puede venir de ahí, y no he medido cuánta.

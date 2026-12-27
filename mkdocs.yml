@@ -111,6 +111,7 @@ nav:
       - Métricas de evaluación RAG: apuntes/metricas-rag.md
       - P1 en un vistazo: apuntes/p1-en-un-vistazo.md
   - Case studies:
+      - case-studies/index.md
       - ¿Ayuda la búsqueda híbrida?: case-studies/hybrid-search.md
   - Homelab:
       - Visión general: homelab.md
