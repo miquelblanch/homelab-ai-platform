@@ -67,6 +67,8 @@ The model does not know my documents. The search comes first, and then the model
 </svg>
 </div>
 
+**What it is made of:** <code>bge-m3</code> for semantic search, BM25 for keyword search, <code>gpt-6-luna</code> to answer and <code>muse-glimmer-1.5:30b</code>, on my Mac Mini, as the judge.
+
 ## How I split the documents
 
 The search does not compare the question with whole documents, but with chunks. I make them with two rules:
@@ -149,6 +151,23 @@ Three tools, each for a different question.
 
 The metrics, one by one, are in [RAG evaluation metrics](metricas-rag.md).
 
+## How far I trust the judge
+
+<div class="rag-cards" style="grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr))">
+<div class="rag-card">
+<h4>My own marks were no yardstick</h4>
+<p class="rag-work">I marked 20 answers by hand, and the first judge, <code>gpt-6-luna</code>, agreed with me on 15. The next day I marked them again without looking at my first marks: I also agreed with myself on 15.</p>
+</div>
+<div class="rag-card">
+<h4>So I planted errors</h4>
+<p class="rag-work">If I plant the error, I know for certain what must fail. That showed me that a pass mark of 0.8 let through answers with a missing fact, so I raised it to 0.9.</p>
+</div>
+<div class="rag-card">
+<h4>Not every metric sees what is made up</h4>
+<p class="rag-work">I planted two lies. DeepEval's built-in faithfulness metric caught only one: it misses what the document never mentions. G-Eval, where I write the criteria, caught both. I use G-Eval.</p>
+</div>
+</div>
+
 ## What I tried and what I decided
 
 Only three pieces answer the P1 question. The rest improve the assistant or the way I measure it, and one was a detour.
@@ -168,6 +187,7 @@ Only three pieces answer the P1 question. The rest improve the assistant or the 
 <div class="rag-drow"><span><b>How many chunks per document?</b></span><span>With 1, the fact reached the model in 42 of 80 questions; with 3, in 67. With 5, answers barely improve and cost half as much again. *</span><span class="ret">3 chunks</span></div>
 <div class="rag-drow"><span><b>Which judge do I use?</b></span><span>The local model tied with the paid one on the 80-answer exam.</span><span class="ret">The local one: free and private</span></div>
 <div class="rag-drow"><span><b>Was I splitting documents wrongly?</b></span><span>Yes: I took code comments for headings. After the fix, 66 of 80 answers pass instead of 65.</span><span class="ret">New split, because it is the correct one</span></div>
+<div class="rag-drow"><span><b>Did keyword search handle accents?</b></span><span>No: it cut "contraseña" into "contrase" and "a". I fixed it before the final measurement, without measuring its effect separately.</span><span class="ret">Drop accents before searching</span></div>
 </div>
 
 ### The detour
@@ -177,6 +197,21 @@ Only three pieces answer the P1 question. The rest improve the assistant or the 
 </div>
 
 <p class="rag-note">* Measured with the old way of splitting documents: not comparable with the result above.</p>
+
+## What P1 does not prove
+
+- **I don't know whether hybrid gives better answers.** I compared the three searches on whether they find the document. I only evaluated answers with hybrid search and on the manuals; on my notes, none.
+- **The questions do not come from real users.** Claude wrote the ones about the manuals, and a local model proposed the ones about my notes. Those are only 30, and half of them avoid the words of the note on purpose, which works against keyword search.
+- **I did not check in depth which note answers each question.** The same local model picked them.
+- **I have only tested the local judge on planted errors**, not on the answers I marked by hand nor on my notes.
+
+## What was left out
+
+It was in the P1 plan and I did not do it:
+
+- **Comparing chunk sizes.** I have only tried 300 words.
+- **Claude as a second judge.** I compared `gpt-6-luna` with a local model.
+- **Traces of my other assistants at home.** I have only used Langfuse with single questions from this lab.
 
 ## Rules I am keeping
 
