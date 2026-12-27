@@ -207,6 +207,10 @@ Eso último no es teórico. La copia del vault que se indexa vivía en una carpe
 
 ## Lo que no está evaluado
 
+!!! note "Actualización, 27-12-2026"
+
+    He medido si la búsqueda híbrida ayuda, con un buscador aparte hecho para el experimento: [¿Ayuda de verdad la búsqueda híbrida?](hybrid-search.md) En mis notas, empeoró los resultados. El sistema que describe esta página sigue sin medirse.
+
 Y aquí es donde esta página tiene que ser honesta, porque es la carencia más importante de todo el proyecto.
 
 **No hay ninguna medición de la calidad de recuperación.** Ni un conjunto de preguntas con sus respuestas correctas, ni precisión, ni recall, ni una comparación entre estrategias.

@@ -61,4 +61,4 @@ This site collects what I build, how I measure it and what I learn along the way
 
 | Section | What it will hold |
 | --- | --- |
-| **Case studies** | One per project, with numbers: RAG evals, an MCP server, local model benchmarks and more. |
+| **Case studies** | One per project, with numbers: RAG evals, an MCP server, local model benchmarks and more. The first one: [Does hybrid search actually help?](case-studies/hybrid-search.md) |

@@ -45,6 +45,8 @@ proyectos:
     resultado:
       es: "Case study: ¿ayuda de verdad la búsqueda híbrida?"
       en: "Case study: does hybrid retrieval actually help?"
+    # Relative to /progreso/, so each language links to its own version.
+    url: ../case-studies/hybrid-search/
 
   - id: P2
     es: homelab-mcp y evals de agente
