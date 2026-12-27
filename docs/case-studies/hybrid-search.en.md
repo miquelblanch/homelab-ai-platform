@@ -106,6 +106,7 @@ A made-up example: a company's training assistant. If employees ask "when does c
 
 ## How far this goes
 
+- **I measured whether each search finds the document, not whether the final answer gets better.** I did not compare the assistant's answers from one search with those from another.
 - **The win on the manuals is not proven.** It barely clears the margin I set, and with 100 questions the difference could still be chance.
 - **My notes are only 30 questions**, on a single collection. The result says that hybrid does not always help, not that it always hurts on personal notes.
 - **The test on my notes works against keyword search.** Half of the questions were asked to avoid the words in the note. Part of the drop may come from that, and I have not measured how much.
