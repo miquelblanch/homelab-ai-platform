@@ -18,4 +18,4 @@ Uno por proyecto: una pregunta concreta, cómo la medí y qué salió, también 
 | P6 | Un agente que opera mi homelab con mi aprobación | Próximamente |
 | P7 | Lo mismo hecho a mano y con LangGraph | Próximamente |
 
-Los títulos pendientes pueden cambiar cuando llegue a cada proyecto. En qué punto está cada uno se ve en [Progreso](../progreso.md).
+Los títulos pendientes pueden cambiar cuando llegue a cada proyecto. En qué punto está cada uno se ve en el [Roadmap AI Engineer](../progreso.md).

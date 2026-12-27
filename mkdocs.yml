@@ -84,7 +84,7 @@ plugins:
             Proyectos: Projects
             Aprendizaje: Learning
             Mapa de Competencias: Competency Map
-            Progreso: Progress
+            Roadmap AI Engineer: AI Engineer Roadmap
             Un sitio bilingüe con dominio propio: A bilingual site on its own domain
             Un re-ranker con LLM: An LLM reranker
             Visión general: Overview
@@ -113,7 +113,8 @@ nav:
       - Case studies:
           - case-studies/index.md
           - ¿Ayuda la búsqueda híbrida?: case-studies/hybrid-search.md
-      - Progreso: progreso.md
+      # The file keeps its name so existing links to /progreso/ still work.
+      - Roadmap AI Engineer: progreso.md
   - Aprendizaje:
       - Metodología:
           - Cómo afinar un RAG: metodologia/optimizar-rag.md

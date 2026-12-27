@@ -1,12 +1,12 @@
 ---
-title: Progress
+title: AI Engineer Roadmap
 hide:
   - navigation
 ---
 
-# Roadmap progress
+# AI Engineer Roadmap
 
-How the roadmap projects are going.
+My training in AI Engineering, project by project, and how it is going.
 
 <!-- proyectos -->
 

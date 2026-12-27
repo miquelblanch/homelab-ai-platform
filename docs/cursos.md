@@ -6,7 +6,7 @@ hide:
 
 # Mapa de Competencias
 
-Dónde estoy en cada competencia, qué he estudiado y qué he hecho. Un nivel solo sube cuando hay algo publicado que lo demuestre. Los proyectos con los que las subo están en [Progreso](progreso.md).
+Dónde estoy en cada competencia, qué he estudiado y qué he hecho. Un nivel solo sube cuando hay algo publicado que lo demuestre. Los proyectos con los que las subo están en el [Roadmap AI Engineer](progreso.md).
 
 <!-- competencias -->
 

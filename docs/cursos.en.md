@@ -6,7 +6,7 @@ hide:
 
 # Competency Map
 
-Where I stand on each competency, what I have studied and what I have done. A level only goes up when there is something published that proves it. The projects that raise them are on the [Progress](progreso.md) page.
+Where I stand on each competency, what I have studied and what I have done. A level only goes up when there is something published that proves it. The projects that raise them are on the [AI Engineer Roadmap](progreso.md) page.
 
 <!-- competencias -->
 

@@ -18,4 +18,4 @@ One per project: a specific question, how I measured it and what came out, inclu
 | P6 | An agent that operates my homelab with my approval | Coming soon |
 | P7 | The same thing built by hand and with LangGraph | Coming soon |
 
-Upcoming titles may change when I get to each project. [Progress](../progreso.md) shows where each one stands.
+Upcoming titles may change when I get to each project. The [AI Engineer Roadmap](../progreso.md) shows where each one stands.
