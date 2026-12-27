@@ -67,6 +67,64 @@ El modelo no conoce mis documentos. Primero se busca, y después responde leyend
 </svg>
 </div>
 
+## Cómo corto los documentos
+
+El buscador no compara la pregunta con documentos enteros, sino con fragmentos (*chunks*). Los hago con dos reglas:
+
+1. **Un corte en cada título**, para que cada fragmento hable de un solo tema.
+2. **Si un apartado pasa de 300 palabras, se parte en trozos de 300 que comparten 50**, para que un dato que cae en el borde no quede partido.
+
+<div class="rag-scroll">
+<svg class="rag-svg" viewBox="0 0 920 306" role="img" aria-label="Un documento con tres apartados se corta por sus títulos. El apartado de 500 palabras se parte en dos fragmentos que comparten 50 palabras.">
+<defs><marker id="cut-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrow-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<text class="b" x="14" y="22">Un documento</text><text class="b" x="470" y="22">Sus fragmentos</text>
+<rect class="stage" x="14" y="36" width="340" height="62" rx="6"/><text class="b" x="30" y="62"># Para qué sirve</text><text class="t-muted" x="30" y="83">180 palabras</text>
+<rect class="stage" x="14" y="106" width="340" height="122" rx="6"/><text class="b" x="30" y="132"># Opciones</text><text class="t-muted" x="30" y="153">500 palabras, demasiado para un solo fragmento</text>
+<rect class="stage" x="14" y="236" width="340" height="62" rx="6"/><text class="b" x="30" y="262"># Ejemplo</text><text class="t-muted" x="30" y="283">90 palabras</text>
+<path class="arrow" d="M354 67 H464" marker-end="url(#cut-ar)"/><path class="arrow" d="M354 150 H400 V130 H464" marker-end="url(#cut-ar)"/><path class="arrow" d="M354 184 H400 V204 H464" marker-end="url(#cut-ar)"/><path class="arrow" d="M354 267 H464" marker-end="url(#cut-ar)"/>
+<rect class="stage-ret" x="470" y="36" width="436" height="62" rx="6"/><text x="486" y="72">El apartado entero</text>
+<rect class="stage-ret" x="470" y="106" width="436" height="72" rx="6"/><text x="486" y="132">Palabras 1 a 300</text>
+<rect class="stage-ret" x="470" y="156" width="436" height="72" rx="6"/><rect class="grp-gen" x="472" y="157" width="432" height="21"/><text class="t-gen b" x="486" y="172" style="font-size:12px">50 palabras repetidas en los dos</text><text x="486" y="208">Palabras 251 a 500</text>
+<rect class="stage-ret" x="470" y="236" width="436" height="62" rx="6"/><text x="486" y="272">El apartado entero</text>
+</svg>
+</div>
+
+Así, los 364 documentos de los manuales se convierten en 4.422 fragmentos.
+
+## Cuánto influye el corte en la respuesta
+
+Los cortes influyen sea cual sea la búsqueda, porque las tres trabajan con los mismos fragmentos. Y encontrar el documento correcto no basta: al modelo solo le llegan algunos de sus fragmentos. **Si el dato está en otro, no puede responder bien.**
+
+Un caso real: pregunté qué responde Traefik cuando se supera un límite de peticiones. El buscador encontró el documento correcto, pero el fragmento con el dato, `HTTP 429`, era el quinto de ese documento y solo pasaban tres. El asistente contestó «no lo sé».
+
+<div class="rag-grid">
+<div class="rag-panel">
+<h4>¿Llega el dato al modelo?</h4>
+<div class="rag-rows">
+<div class="rag-row"><span>1 fragmento</span><div class="rag-meter"><div class="rag-bar rag-bar--tall"><i class="muted" style="width:52.5%"></i></div><span class="rag-val">42</span></div></div>
+<div class="rag-row"><span><b>3 fragmentos</b></span><div class="rag-meter"><div class="rag-bar rag-bar--tall"><i class="ret" style="width:83.75%"></i></div><span class="rag-val">67</span></div></div>
+<div class="rag-row"><span>5 fragmentos</span><div class="rag-meter"><div class="rag-bar rag-bar--tall"><i class="muted" style="width:91.25%"></i></div><span class="rag-val">73</span></div></div>
+</div>
+<p class="rag-note">De 80 preguntas, según cuántos fragmentos paso de cada documento.</p>
+</div>
+<div class="rag-panel">
+<h4>¿Aprueba la respuesta?</h4>
+<div class="rag-rows">
+<div class="rag-row"><span><b>3 fragmentos</b></span><div class="rag-meter"><div class="rag-bar rag-bar--tall"><i class="ret" style="width:81.25%"></i></div><span class="rag-val">65</span></div></div>
+<div class="rag-row"><span>5 fragmentos</span><div class="rag-meter"><div class="rag-bar rag-bar--tall"><i class="muted" style="width:83.75%"></i></div><span class="rag-val">67</span></div></div>
+</div>
+<p class="rag-note">De las mismas 80. Con 5 llega más texto y cada respuesta cuesta la mitad más, pero casi no mejora.</p>
+</div>
+</div>
+
+Lo que aprendí:
+
+- **Lo que más influyó fue cuántos fragmentos paso.** Pasar de 1 a 3 hizo que el dato llegara en 25 preguntas más.
+- **Corregir los cortes casi no cambió nada.** Al principio cortaba también en los comentarios del código, porque empiezan por `#` como los títulos. Al arreglarlo, el dato llega en el mismo número de preguntas, 67, y aprueban 66 respuestas en vez de 65. En 75 de las 80, el fragmento con el dato era idéntico.
+- **Tampoco cambió qué búsqueda gana.** En los manuales, la híbrida quedó primera con los dos cortes.
+
+**Lo que no sé:** si 300 palabras y 50 repetidas son buenas medidas. Fueron mi punto de partida y no las he comparado con otras. Además, estas pruebas están hechas solo con la búsqueda híbrida y sobre los manuales. Los dos gráficos son de antes de corregir los cortes.
+
 ## Cómo sé si funciona
 
 Tres herramientas, cada una para una pregunta distinta.

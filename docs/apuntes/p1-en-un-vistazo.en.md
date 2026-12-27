@@ -67,6 +67,64 @@ The model does not know my documents. The search comes first, and then the model
 </svg>
 </div>
 
+## How I split the documents
+
+The search does not compare the question with whole documents, but with chunks. I make them with two rules:
+
+1. **One cut at every heading**, so that each chunk is about a single topic.
+2. **If a section is longer than 300 words, it is cut into pieces of 300 that share 50**, so that a fact on the edge is not cut in half.
+
+<div class="rag-scroll">
+<svg class="rag-svg" viewBox="0 0 920 306" role="img" aria-label="A document with three sections is split at its headings. The 500-word section becomes two chunks that share 50 words.">
+<defs><marker id="cut-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrow-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<text class="b" x="14" y="22">One document</text><text class="b" x="470" y="22">Its chunks</text>
+<rect class="stage" x="14" y="36" width="340" height="62" rx="6"/><text class="b" x="30" y="62"># What it is for</text><text class="t-muted" x="30" y="83">180 words</text>
+<rect class="stage" x="14" y="106" width="340" height="122" rx="6"/><text class="b" x="30" y="132"># Options</text><text class="t-muted" x="30" y="153">500 words, too long for a single chunk</text>
+<rect class="stage" x="14" y="236" width="340" height="62" rx="6"/><text class="b" x="30" y="262"># Example</text><text class="t-muted" x="30" y="283">90 words</text>
+<path class="arrow" d="M354 67 H464" marker-end="url(#cut-ar)"/><path class="arrow" d="M354 150 H400 V130 H464" marker-end="url(#cut-ar)"/><path class="arrow" d="M354 184 H400 V204 H464" marker-end="url(#cut-ar)"/><path class="arrow" d="M354 267 H464" marker-end="url(#cut-ar)"/>
+<rect class="stage-ret" x="470" y="36" width="436" height="62" rx="6"/><text x="486" y="72">The whole section</text>
+<rect class="stage-ret" x="470" y="106" width="436" height="72" rx="6"/><text x="486" y="132">Words 1 to 300</text>
+<rect class="stage-ret" x="470" y="156" width="436" height="72" rx="6"/><rect class="grp-gen" x="472" y="157" width="432" height="21"/><text class="t-gen b" x="486" y="172" style="font-size:12px">50 words repeated in both</text><text x="486" y="208">Words 251 to 500</text>
+<rect class="stage-ret" x="470" y="236" width="436" height="62" rx="6"/><text x="486" y="272">The whole section</text>
+</svg>
+</div>
+
+That turns the 364 documents of the manuals into 4,422 chunks.
+
+## How much splitting affects the answer
+
+Splitting matters whichever search I use, because all three work on the same chunks. And finding the right document is not enough: only some of its chunks reach the model. **If the fact is in another one, the model cannot answer well.**
+
+A real case: I asked what Traefik responds when a request limit is exceeded. The search found the right document, but the chunk with the fact, `HTTP 429`, ranked fifth within that document and only three were passed on. The assistant answered "I don't know".
+
+<div class="rag-grid">
+<div class="rag-panel">
+<h4>Does the fact reach the model?</h4>
+<div class="rag-rows">
+<div class="rag-row"><span>1 chunk</span><div class="rag-meter"><div class="rag-bar rag-bar--tall"><i class="muted" style="width:52.5%"></i></div><span class="rag-val">42</span></div></div>
+<div class="rag-row"><span><b>3 chunks</b></span><div class="rag-meter"><div class="rag-bar rag-bar--tall"><i class="ret" style="width:83.75%"></i></div><span class="rag-val">67</span></div></div>
+<div class="rag-row"><span>5 chunks</span><div class="rag-meter"><div class="rag-bar rag-bar--tall"><i class="muted" style="width:91.25%"></i></div><span class="rag-val">73</span></div></div>
+</div>
+<p class="rag-note">Out of 80 questions, by how many chunks I pass from each document.</p>
+</div>
+<div class="rag-panel">
+<h4>Does the answer pass?</h4>
+<div class="rag-rows">
+<div class="rag-row"><span><b>3 chunks</b></span><div class="rag-meter"><div class="rag-bar rag-bar--tall"><i class="ret" style="width:81.25%"></i></div><span class="rag-val">65</span></div></div>
+<div class="rag-row"><span>5 chunks</span><div class="rag-meter"><div class="rag-bar rag-bar--tall"><i class="muted" style="width:83.75%"></i></div><span class="rag-val">67</span></div></div>
+</div>
+<p class="rag-note">Out of the same 80. With 5, more text arrives and each answer costs half as much again, but it barely improves.</p>
+</div>
+</div>
+
+What I learned:
+
+- **What mattered most was how many chunks I pass on.** Going from 1 to 3 made the fact arrive in 25 more questions.
+- **Fixing the cuts changed almost nothing.** At first I also cut at code comments, because they start with `#` like headings. After the fix, the fact arrives in the same number of questions, 67, and 66 answers pass instead of 65. In 75 of the 80, the chunk with the fact was identical.
+- **It did not change which search wins either.** On the manuals, hybrid came first with both ways of splitting.
+
+**What I don't know:** whether 300 words with 50 repeated are good sizes. They were my starting point and I have not compared them with others. Also, these tests were run with hybrid search only, and on the manuals. Both charts are from before I fixed the cuts.
+
 ## How I know whether it works
 
 Three tools, each for a different question.
