@@ -110,11 +110,11 @@ nav:
       # The file keeps its name so existing links to /cursos/ still work.
       - Mapa de Competencias: cursos.md
   - Proyectos:
+      # The file keeps its name so existing links to /progreso/ still work.
+      - Roadmap AI Engineer: progreso.md
       - Case studies:
           - case-studies/index.md
           - ¿Ayuda la búsqueda híbrida?: case-studies/hybrid-search.md
-      # The file keeps its name so existing links to /progreso/ still work.
-      - Roadmap AI Engineer: progreso.md
   - Aprendizaje:
       - Metodología:
           - Cómo afinar un RAG: metodologia/optimizar-rag.md
