@@ -34,7 +34,7 @@ Cuántas veces salió el documento correcto **en primer lugar**:
 <div class="rag-row"><span><b>Semántica</b></span><div class="rag-meter"><div class="rag-bar rag-bar--tall"><i class="ret" style="width:76.7%"></i></div><span class="rag-val">23</span></div></div>
 <div class="rag-row"><span>Híbrida</span><div class="rag-meter"><div class="rag-bar rag-bar--tall"><i class="muted" style="width:60%"></i></div><span class="rag-val">18</span></div></div>
 </div>
-<p class="rag-note">De 30 preguntas. La palabra clave encontraba tan poco que arrastró a la mezcla.</p>
+<p class="rag-note">De 30 preguntas. La palabra clave encontraba tan poco que arrastró a la mezcla. Es un indicio, no una prueba.</p>
 </div>
 </div>
 

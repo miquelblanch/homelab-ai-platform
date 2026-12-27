@@ -1,5 +1,7 @@
 ---
 title: Un re-ranker con LLM
+hide:
+  - navigation
 ---
 
 # Un re-ranker con LLM

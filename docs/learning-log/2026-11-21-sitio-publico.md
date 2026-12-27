@@ -1,5 +1,7 @@
 ---
 title: Un sitio bilingüe con dominio propio
+hide:
+  - navigation
 ---
 
 # Un sitio bilingüe con dominio propio

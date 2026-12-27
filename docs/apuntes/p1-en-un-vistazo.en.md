@@ -34,7 +34,7 @@ How many times the right document came **first**:
 <div class="rag-row"><span><b>Semantic</b></span><div class="rag-meter"><div class="rag-bar rag-bar--tall"><i class="ret" style="width:76.7%"></i></div><span class="rag-val">23</span></div></div>
 <div class="rag-row"><span>Hybrid</span><div class="rag-meter"><div class="rag-bar rag-bar--tall"><i class="muted" style="width:60%"></i></div><span class="rag-val">18</span></div></div>
 </div>
-<p class="rag-note">Out of 30 questions. Keyword search found so little that it dragged the mix down.</p>
+<p class="rag-note">Out of 30 questions. Keyword search found so little that it dragged the mix down. It is a hint, not proof.</p>
 </div>
 </div>
 

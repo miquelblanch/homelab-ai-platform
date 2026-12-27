@@ -1120,3 +1120,37 @@
 .md-typeset .rag-scroll {
   border-radius: 4px
 }
+
+
+/* Second navigation row (overrides/main.html). */
+.subnav {
+  border-bottom: 1px solid var(--md-default-fg-color--lightest);
+  background: var(--md-default-bg-color)
+}
+
+.subnav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.1rem;
+  margin-block: 0;
+  padding: .15rem .8rem;
+  list-style: none
+}
+
+.subnav a {
+  display: block;
+  padding: .4rem 0;
+  font: 400 .66rem var(--md-code-font-family);
+  text-transform: lowercase;
+  color: var(--md-default-fg-color--light)
+}
+
+.subnav a:hover,
+.subnav a:focus-visible,
+.subnav a.on {
+  color: var(--md-accent-fg-color)
+}
+
+.subnav a.on {
+  font-weight: 700
+}

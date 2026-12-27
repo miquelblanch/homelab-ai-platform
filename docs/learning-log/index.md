@@ -1,5 +1,7 @@
 ---
 title: Learning log
+hide:
+  - navigation
 ---
 
 # Learning log

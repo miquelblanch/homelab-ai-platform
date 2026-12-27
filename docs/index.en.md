@@ -17,6 +17,28 @@ This site collects what I build, how I measure it and what I learn along the way
 
 </div>
 
+## Where to start
+
+<div class="grid cards" markdown>
+
+-   :material-scale-balance:{ .lg .middle } **Case study: does hybrid search actually help?**
+
+    ---
+
+    I measured the same search on technical manuals and on my own notes. It won on one and lost on the other.
+
+    [:octicons-arrow-right-24: Read the case study](case-studies/hybrid-search.md)
+
+-   :material-map-marker-path:{ .lg .middle } **Methodology: how to tune a RAG**
+
+    ---
+
+    Six steps to fit an assistant that searches your documents, with the rule behind each decision.
+
+    [:octicons-arrow-right-24: See the method](metodologia/optimizar-rag.md)
+
+</div>
+
 ## Links
 
 <div class="grid cards" markdown>
@@ -54,11 +76,3 @@ This site collects what I build, how I measure it and what I learn along the way
     [:octicons-arrow-right-24: linkedin.com/in/miquelblanch](https://www.linkedin.com/in/miquelblanch)
 
 </div>
-
----
-
-## Coming soon
-
-| Section | What it will hold |
-| --- | --- |
-| **Case studies** | One per project, with numbers: RAG evals, an MCP server, local model benchmarks and more. The first one: [Does hybrid search actually help?](case-studies/hybrid-search.md) |

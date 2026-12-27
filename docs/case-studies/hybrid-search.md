@@ -50,7 +50,7 @@ Cuántas veces salió el documento correcto **en primer lugar**:
 <div class="rag-row"><span><b>Semántica</b></span><div class="rag-meter"><div class="rag-bar rag-bar--tall"><i class="ret" style="width:76.7%"></i></div><span class="rag-val">23</span></div></div>
 <div class="rag-row"><span>Híbrida</span><div class="rag-meter"><div class="rag-bar rag-bar--tall"><i class="muted" style="width:60%"></i></div><span class="rag-val">18</span></div></div>
 </div>
-<p class="rag-note">De 30 preguntas.</p>
+<p class="rag-note">De 30 preguntas. Es un indicio, no una prueba.</p>
 </div>
 </div>
 
@@ -108,7 +108,7 @@ Un ejemplo inventado: el asistente de formación de una empresa. Si los empleado
 
 - **Medí si cada búsqueda encuentra el documento, no si la respuesta final mejora.** No comparé las respuestas del asistente con una búsqueda y con otra.
 - **La victoria en los manuales no está demostrada.** Supera por muy poco el margen que fijé, y con 100 preguntas la diferencia todavía podría deberse al azar.
-- **En mis notas son solo 30 preguntas**, sobre una única colección. Dice que la híbrida no siempre ayuda, no que siempre estorbe en unas notas personales.
+- **Que la semántica gane en mis notas es un indicio, no una prueba.** Son solo 30 preguntas, sobre una única colección. Contra la híbrida quedó mejor en 10 y peor en 3, y para descartar la suerte [harían falta 12 contra 3](../metodologia/optimizar-rag.md#paso-5-mejora-de-verdad-o-es-suerte). Dice que la híbrida no siempre ayuda, no que siempre estorbe en unas notas personales.
 - **La prueba de mis notas perjudica a la palabra clave.** En la mitad de las preguntas se pidió evitar las palabras de la nota. Parte de la caída puede venir de ahí, y no he medido cuánta.
 - **Las preguntas no salieron de usuarios.** Las de los manuales las escribió Claude. Las de mis notas las propuso un modelo local, que también señaló las notas correctas: yo revisé que las preguntas tuvieran sentido, pero no comprobé a fondo cada nota.
 - **Es un solo método de fusión**, sin dar más peso a un buscador que a otro. Y es un buscador hecho para este experimento, no el que uso a diario en casa.
