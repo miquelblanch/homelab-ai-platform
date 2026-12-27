@@ -8,3 +8,22 @@
   <link rel="icon" type="image/png" sizes="32x32" href="{{ 'assets/favicon-32.png' | url }}">
   <link rel="apple-touch-icon" sizes="180x180" href="{{ 'assets/apple-touch-icon.png' | url }}">
 {% endblock %}
+
+{#- Second row under the tabs, on pages that hide the sidebar: without it,
+    the other pages of the same tab could not be reached on a desktop. -#}
+{% macro subnav_url(item) -%}
+  {%- if item.children %}{{ subnav_url(item.children | first) }}{% else %}{{ item.url | url }}{% endif -%}
+{%- endmacro %}
+{% block tabs %}
+  {{ super() }}
+  {% if page and page.ancestors and "navigation" in (page.meta.hide or []) %}
+    {% set group = page.ancestors | last %}
+    <nav class="subnav" aria-label="{{ group.title }}">
+      <ul class="md-grid">
+        {% for item in group.children %}
+          <li><a href="{{ subnav_url(item) }}"{% if item.active %} class="on"{% endif %}>{{ item.title }}</a></li>
+        {% endfor %}
+      </ul>
+    </nav>
+  {% endif %}
+{% endblock %}

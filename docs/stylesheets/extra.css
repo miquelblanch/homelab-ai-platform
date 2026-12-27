@@ -822,6 +822,8 @@
 .md-typeset .rag-tag--gen { background: var(--rag-gen-soft); color: var(--rag-gen); }
 .md-typeset .rag-tag--det { border: 1.5px solid var(--rag-muted); color: var(--rag-fg); border-radius: 3px; }
 .md-typeset .rag-tag--judge { background: var(--rag-judge-soft); color: var(--rag-judge); border: 1.5px dashed var(--rag-judge); border-radius: 999px; }
+.md-typeset .rag-tag--yes { background: var(--rag-yes-soft); color: var(--rag-yes); }
+.md-typeset .rag-tag--mid { background: var(--rag-mid-soft); color: var(--rag-mid); }
 .md-typeset .rag-note { font-size: .68rem; color: var(--rag-muted); }
 
 .md-typeset .rag-scroll { overflow-x: auto; border: 1px solid var(--rag-line); border-radius: 10px; background: var(--rag-surface); margin: 1rem 0; }
@@ -1117,4 +1119,38 @@
 .md-typeset .rd,
 .md-typeset .rag-scroll {
   border-radius: 4px
+}
+
+
+/* Second navigation row (overrides/main.html). */
+.subnav {
+  border-bottom: 1px solid var(--md-default-fg-color--lightest);
+  background: var(--md-default-bg-color)
+}
+
+.subnav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.1rem;
+  margin-block: 0;
+  padding: .15rem .8rem;
+  list-style: none
+}
+
+.subnav a {
+  display: block;
+  padding: .4rem 0;
+  font: 400 .66rem var(--md-code-font-family);
+  text-transform: lowercase;
+  color: var(--md-default-fg-color--light)
+}
+
+.subnav a:hover,
+.subnav a:focus-visible,
+.subnav a.on {
+  color: var(--md-accent-fg-color)
+}
+
+.subnav a.on {
+  font-weight: 700
 }

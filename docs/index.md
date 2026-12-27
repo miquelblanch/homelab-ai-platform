@@ -17,6 +17,28 @@ Este sitio recoge lo que construyo, cómo lo mido y lo que aprendo por el camino
 
 </div>
 
+## Por dónde empezar
+
+<div class="grid cards" markdown>
+
+-   :material-scale-balance:{ .lg .middle } **Case study: ¿ayuda de verdad la búsqueda híbrida?**
+
+    ---
+
+    Medí la misma búsqueda con manuales técnicos y con mis notas. Ganó en un sitio y perdió en el otro.
+
+    [:octicons-arrow-right-24: Leer el case study](case-studies/hybrid-search.md)
+
+-   :material-map-marker-path:{ .lg .middle } **Metodología: cómo afinar un RAG**
+
+    ---
+
+    Seis pasos para ajustar un asistente que busca en tus documentos, con la regla de cada decisión.
+
+    [:octicons-arrow-right-24: Ver el método](metodologia/optimizar-rag.md)
+
+</div>
+
 ## Accesos
 
 <div class="grid cards" markdown>
@@ -54,11 +76,3 @@ Este sitio recoge lo que construyo, cómo lo mido y lo que aprendo por el camino
     [:octicons-arrow-right-24: linkedin.com/in/miquelblanch](https://www.linkedin.com/in/miquelblanch)
 
 </div>
-
----
-
-## Lo que irá apareciendo aquí
-
-| Sección | Qué tendrá |
-| --- | --- |
-| **Case studies** | Un caso por proyecto, con números: evals de RAG, un servidor MCP, benchmarks de modelos locales y más. El primero: [¿Ayuda de verdad la búsqueda híbrida?](case-studies/hybrid-search.md) |

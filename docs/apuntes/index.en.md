@@ -1,5 +1,7 @@
 ---
 title: Notes
+hide:
+  - navigation
 ---
 
 # Notes

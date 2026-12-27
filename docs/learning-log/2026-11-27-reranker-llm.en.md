@@ -1,5 +1,7 @@
 ---
 title: An LLM reranker
+hide:
+  - navigation
 ---
 
 # An LLM reranker

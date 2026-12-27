@@ -1,5 +1,7 @@
 ---
 title: A bilingual site on its own domain
+hide:
+  - navigation
 ---
 
 # A bilingual site on its own domain

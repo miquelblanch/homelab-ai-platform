@@ -50,7 +50,7 @@ How many times the right document came **first**:
 <div class="rag-row"><span><b>Semantic</b></span><div class="rag-meter"><div class="rag-bar rag-bar--tall"><i class="ret" style="width:76.7%"></i></div><span class="rag-val">23</span></div></div>
 <div class="rag-row"><span>Hybrid</span><div class="rag-meter"><div class="rag-bar rag-bar--tall"><i class="muted" style="width:60%"></i></div><span class="rag-val">18</span></div></div>
 </div>
-<p class="rag-note">Out of 30 questions.</p>
+<p class="rag-note">Out of 30 questions. It is a hint, not proof.</p>
 </div>
 </div>
 
@@ -108,7 +108,7 @@ A made-up example: a company's training assistant. If employees ask "when does c
 
 - **I measured whether each search finds the document, not whether the final answer gets better.** I did not compare the assistant's answers from one search with those from another.
 - **The win on the manuals is not proven.** It barely clears the margin I set, and with 100 questions the difference could still be chance.
-- **My notes are only 30 questions**, on a single collection. The result says that hybrid does not always help, not that it always hurts on personal notes.
+- **That semantic search wins on my notes is a hint, not proof.** There are only 30 questions, on a single collection. Against hybrid it did better in 10 and worse in 3, and ruling out luck [would take 12 against 3](../metodologia/optimizar-rag.md#step-5-a-real-improvement-or-luck). The result says that hybrid does not always help, not that it always hurts on personal notes.
 - **The test on my notes works against keyword search.** Half of the questions were asked to avoid the words in the note. Part of the drop may come from that, and I have not measured how much.
 - **The questions did not come from users.** Claude wrote the ones for the manuals. A local model proposed the ones for my notes and also picked the right notes: I checked that the questions made sense, but did not check every note in depth.
 - **It is a single fusion method**, with no extra weight for either side. And it is a search engine built for this experiment, not the one I use every day at home.

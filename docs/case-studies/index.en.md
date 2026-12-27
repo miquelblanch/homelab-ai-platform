@@ -1,5 +1,7 @@
 ---
 title: Case studies
+hide:
+  - navigation
 ---
 
 # Case studies

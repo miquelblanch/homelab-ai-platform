@@ -1,5 +1,7 @@
 ---
 title: Apuntes
+hide:
+  - navigation
 ---
 
 # Apuntes
