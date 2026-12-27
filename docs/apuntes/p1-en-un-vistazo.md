@@ -67,6 +67,8 @@ El modelo no conoce mis documentos. Primero se busca, y después responde leyend
 </svg>
 </div>
 
+**Con qué está hecho:** <code>bge-m3</code> para la búsqueda semántica, BM25 para la palabra clave, <code>gpt-6-luna</code> para responder y <code>muse-glimmer-1.5:30b</code>, en mi Mac Mini, como juez.
+
 ## Cómo corto los documentos
 
 El buscador no compara la pregunta con documentos enteros, sino con fragmentos (*chunks*). Los hago con dos reglas:
@@ -149,6 +151,23 @@ Tres herramientas, cada una para una pregunta distinta.
 
 Las métricas, una por una, están en [Métricas de evaluación RAG](metricas-rag.md).
 
+## Hasta dónde me fío del juez
+
+<div class="rag-cards" style="grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr))">
+<div class="rag-card">
+<h4>Mis correcciones no servían de vara</h4>
+<p class="rag-work">Corregí 20 respuestas a mano, y el primer juez, <code>gpt-6-luna</code>, coincidió conmigo en 15. Al día siguiente las corregí otra vez sin mirar las primeras: también coincidí conmigo mismo en 15.</p>
+</div>
+<div class="rag-card">
+<h4>Por eso planté errores</h4>
+<p class="rag-work">Si el error lo pongo yo, sé con certeza qué debe suspender. Así vi que el aprobado en 0,8 dejaba pasar respuestas a las que les faltaba un dato, y lo subí a 0,9.</p>
+</div>
+<div class="rag-card">
+<h4>No toda métrica ve lo inventado</h4>
+<p class="rag-work">Planté dos mentiras. La métrica de fidelidad que trae DeepEval solo detectó una: no ve lo que el documento ni menciona. G-Eval, donde los criterios los escribo yo, detectó las dos. Uso G-Eval.</p>
+</div>
+</div>
+
 ## Qué probé y qué decidí
 
 Solo tres piezas contestan a la pregunta de P1. Las demás mejoran el asistente o la forma de medir, y una fue un desvío.
@@ -168,6 +187,7 @@ Solo tres piezas contestan a la pregunta de P1. Las demás mejoran el asistente 
 <div class="rag-drow"><span><b>¿Cuántos fragmentos de cada documento?</b></span><span>Con 1, el dato llegaba al modelo en 42 de 80 preguntas; con 3, en 67. Con 5, las respuestas apenas mejoran y cuestan la mitad más. *</span><span class="ret">3 fragmentos</span></div>
 <div class="rag-drow"><span><b>¿Qué juez uso?</b></span><span>El modelo local empató con el de pago en el examen de 80 respuestas.</span><span class="ret">El local: gratis y privado</span></div>
 <div class="rag-drow"><span><b>¿Cortaba mal los documentos?</b></span><span>Sí: tomaba comentarios del código por títulos. Al arreglarlo aprueban 66 respuestas de 80, en vez de 65.</span><span class="ret">Corte nuevo, porque es el correcto</span></div>
+<div class="rag-drow"><span><b>¿Buscaba bien las palabras con acento?</b></span><span>No: partía «contraseña» en «contrase» y «a». Lo arreglé antes de la medición final, sin medir su efecto por separado.</span><span class="ret">Quitar los acentos antes de buscar</span></div>
 </div>
 
 ### El desvío
@@ -177,6 +197,21 @@ Solo tres piezas contestan a la pregunta de P1. Las demás mejoran el asistente 
 </div>
 
 <p class="rag-note">* Medido con el corte antiguo de los documentos: no se compara con el resultado de arriba.</p>
+
+## Lo que P1 no demuestra
+
+- **No sé si la híbrida da mejores respuestas.** Comparé las tres búsquedas por si encuentran el documento. Las respuestas solo las evalué con la híbrida y en los manuales; con mis notas, ninguna.
+- **Las preguntas no son de usuarios reales.** Las de los manuales las escribió Claude, y las de mis notas las propuso un modelo local. Son solo 30, y la mitad evita a propósito las palabras de la nota, lo que perjudica a la palabra clave.
+- **No comprobé a fondo qué nota responde cada pregunta.** Las señaló el mismo modelo local.
+- **Al juez local solo lo he examinado con errores plantados**, no con las respuestas que corregí a mano ni con mis notas.
+
+## Lo que se quedó fuera
+
+Estaba en el plan de P1 y no lo hice:
+
+- **Comparar tamaños de fragmento.** Solo he probado el de 300 palabras.
+- **Claude como segundo juez.** Comparé `gpt-6-luna` con un modelo local.
+- **Trazas de mis otros asistentes de casa.** Langfuse solo lo he usado con preguntas sueltas de este laboratorio.
 
 ## Reglas que me quedo
 
