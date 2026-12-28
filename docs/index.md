@@ -9,7 +9,7 @@ hide:
 
 # Miquel Blanch
 
-<p class="tagline">AI Engineering, aprendido construyendo y medido en público.</p>
+<p class="tagline">AI Engineering, aprendo construyendo</p>
 
 Soy ingeniero de telecomunicaciones y electrónica. Pasé 17 años en infraestructura, centros de datos y gestión de servicio, y desde 2016 trabajo en Talent en Grifols, donde hoy llevo proyectos de IA. En casa opero una plataforma de IA autoalojada en un Mac Mini, con las mismas prácticas que aplicaría a un sistema en producción.
 
