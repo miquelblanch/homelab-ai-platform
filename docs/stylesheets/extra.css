@@ -1154,3 +1154,41 @@
 .subnav a.on {
   font-weight: 700
 }
+
+
+/* Justified running text. Hyphenation follows <html lang> (es / en) and keeps
+   word gaps small in narrow columns. Tables, code, buttons and the diagram
+   panels and cards stay left-aligned. */
+.md-typeset p:not([class]),
+.md-typeset .pg-rule,
+.md-content__inner > .rag-note,
+.md-typeset :is(ul, ol):not([class]) > li {
+  text-align: justify;
+  text-wrap: pretty;
+  -webkit-hyphens: auto;
+  hyphens: auto;
+  hyphenate-limit-chars: 7 3 3
+}
+
+.md-typeset :is(table, .rag-panel, .rag-card) :is(p, li),
+.md-typeset p:has(.md-button),
+.md-typeset pre {
+  text-align: left;
+  -webkit-hyphens: manual;
+  hyphens: manual
+}
+
+.md-typeset :not(pre) > code {
+  -webkit-hyphens: none;
+  hyphens: none
+}
+
+/* On phones, lists, cards and paragraphs with inline code are too narrow to
+   justify without rivers of white space. */
+@media screen and (max-width: 44.9375em) {
+  .md-typeset :is(ul, ol):not([class]) > li,
+  .md-typeset li > p:not([class]),
+  .md-typeset p:not([class]):has(code) {
+    text-align: left
+  }
+}
