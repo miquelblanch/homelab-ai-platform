@@ -9,7 +9,7 @@ hide:
 
 # Miquel Blanch
 
-<p class="tagline">AI Engineering, learned by building and measured in public.</p>
+<p class="tagline">AI Engineering, learning by building</p>
 
 I am a telecommunications and electronics engineer. I spent 17 years in infrastructure, data centres and service management, and since 2016 I have worked in Talent at Grifols, where I now lead AI projects. At home I run a self-hosted AI platform on a Mac Mini, with the same practices I would apply to a production system.
 
